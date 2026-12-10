@@ -82,6 +82,11 @@ Chaque écran est un fichier HTML autonome :
   **pas une indication d'architecture** : en production, ils deviennent des classes ou des
   composants stylés.
 - `style-hover="…"` est un attribut propre au moteur de prototypage : le traduire en `:hover`.
+- Les fenêtres de confirmation (ex. accepter/refuser une demande dans `ReservationDetailDemande.dc.html`)
+  sont des `<div role="dialog" aria-modal="true">` codées à la main — une contrainte du prototype,
+  pas un modèle à reproduire. En production, utiliser l'élément natif `<dialog>` (`showModal()`) :
+  le navigateur fournit gratuitement l'inertie de la page, le piège de focus, le retour du focus,
+  la fermeture par `Esc` et le geste retour mobile — sans `role="dialog"` ni `aria-modal` ajoutés à la main.
 
 ---
 
