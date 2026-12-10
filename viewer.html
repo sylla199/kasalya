@@ -464,14 +464,20 @@
       side.id = id;
       side.tabIndex = -1;
       if (toggle){
-        /* Retire le "for" : sinon le clic activerait aussi l'ancienne case
-           à cocher ow/bo (repli en rail d'icônes), en plus du tiroir
-           Bootstrap — les deux mécanismes se marcheraient dessus. */
-        toggle.removeAttribute('for');
+        /* Garder le "for" : au-delà de 992px, offcanvas-lg reste statique
+           (le tiroir Bootstrap ne fait rien) — c'est alors l'ancienne case
+           à cocher (repli en rail d'icônes) qui doit agir, sans quoi le
+           bouton ne fait plus rien en plein écran. En dessous de 992px,
+           où l'offcanvas devient un vrai tiroir, on bloque le clic par
+           défaut de l'étiquette pour que seul le tiroir s'ouvre — les deux
+           mécanismes se marcheraient sinon dessus. */
         toggle.setAttribute('role', 'button');
         toggle.setAttribute('data-bs-toggle', 'offcanvas');
         toggle.setAttribute('data-bs-target', '#' + id);
         toggle.setAttribute('aria-controls', id);
+        toggle.addEventListener('click', function(e){
+          if (doc.defaultView.matchMedia('(max-width:991.98px)').matches) e.preventDefault();
+        }, true);
       }
     }
 
