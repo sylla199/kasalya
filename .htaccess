@@ -1,0 +1,49 @@
+# ---------------------------------------------------------------------------
+# KASALYA — Maquettes — protection de l'environnement de revue (Apache)
+#
+# IMPORTANT : remplacer le chemin de AuthUserFile par le chemin ABSOLU du
+# fichier .htpasswd sur le serveur (voir README.md).
+#
+# Sans « AllowOverride All » dans la configuration du VirtualHost, ce fichier
+# est ignoré EN SILENCE et le site reste totalement ouvert.
+# ---------------------------------------------------------------------------
+
+AuthType Basic
+AuthName "KASALYA — Maquettes - Acces restreint"
+AuthUserFile /var/www/.htpasswd-kasalya-maquettes
+Require valid-user
+
+# Page d'entrée
+DirectoryIndex index.html
+
+# Pas de listing de répertoire
+Options -Indexes
+
+# La documentation interne (README, AGENTS, docs/) cite le code d'accès et les
+# consignes d'intégration : elle n'a pas à être servie par le serveur web.
+# Les `.yml` sont bloqués pour la même raison (un `.ds-core.yml` révélerait
+# l'adresse interne du design system). Les `.json`, eux, restent servis : un
+# prototype peut charger ses données depuis un JSON, et le bloquer casserait le
+# rendu en production sans rien casser en local.
+<FilesMatch "\.(md|htpasswd|ya?ml)$">
+  Require all denied
+</FilesMatch>
+
+# Ne pas indexer / archiver ces maquettes
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow, noarchive"
+</IfModule>
+
+# Les prototypes évoluent : éviter que le navigateur serve une version périmée
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# Types MIME utiles
+<IfModule mod_mime.c>
+  AddType text/html .html
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+</IfModule>

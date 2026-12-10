@@ -1,0 +1,692 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 430,
+      "h": 932,
+      "title": "1 · Accueil et recherche",
+      "is_interactive": true
+    },
+    {
+      "file": "Resultats.dc.html",
+      "x": 510,
+      "y": 0,
+      "w": 430,
+      "h": 932,
+      "title": "2 · Résultats",
+      "is_interactive": true
+    },
+    {
+      "file": "Fiche.dc.html",
+      "x": 1020,
+      "y": 0,
+      "w": 430,
+      "h": 932,
+      "title": "3 · Fiche logement",
+      "is_interactive": true
+    },
+    {
+      "file": "Dates.dc.html",
+      "x": 1530,
+      "y": 0,
+      "w": 430,
+      "h": 932,
+      "title": "4 · Dates et voyageurs",
+      "is_interactive": true
+    },
+    {
+      "file": "Paiement.dc.html",
+      "x": 2040,
+      "y": 0,
+      "w": 430,
+      "h": 932,
+      "title": "5 · Récapitulatif et paiement",
+      "is_interactive": true
+    },
+    {
+      "file": "Attente.dc.html",
+      "x": 2550,
+      "y": 0,
+      "w": 430,
+      "h": 932,
+      "title": "6 · Paiement en attente",
+      "is_interactive": true
+    },
+    {
+      "file": "Confirmation.dc.html",
+      "x": 3060,
+      "y": 0,
+      "w": 430,
+      "h": 932,
+      "title": "7 · Confirmation",
+      "is_interactive": true
+    },
+    {
+      "file": "Echec.dc.html",
+      "x": 3570,
+      "y": 0,
+      "w": 430,
+      "h": 932,
+      "title": "8 · Paiement échoué",
+      "is_interactive": true
+    },
+    {
+      "file": "Splash.dc.html",
+      "x": 0,
+      "y": 3000,
+      "w": 430,
+      "h": 932,
+      "title": "9 · Lancement",
+      "is_interactive": true
+    },
+    {
+      "file": "Onboarding1.dc.html",
+      "x": 510,
+      "y": 3000,
+      "w": 430,
+      "h": 932,
+      "title": "10 · Onboarding 1",
+      "is_interactive": true
+    },
+    {
+      "file": "Onboarding2.dc.html",
+      "x": 1020,
+      "y": 3000,
+      "w": 430,
+      "h": 932,
+      "title": "11 · Onboarding 2",
+      "is_interactive": true
+    },
+    {
+      "file": "Onboarding3.dc.html",
+      "x": 1530,
+      "y": 3000,
+      "w": 430,
+      "h": 932,
+      "title": "12 · Onboarding 3",
+      "is_interactive": true
+    },
+    {
+      "file": "Connexion.dc.html",
+      "x": 2040,
+      "y": 3000,
+      "w": 430,
+      "h": 932,
+      "title": "13 · Connexion",
+      "is_interactive": true
+    },
+    {
+      "file": "Code.dc.html",
+      "x": 2550,
+      "y": 3000,
+      "w": 430,
+      "h": 932,
+      "title": "14 · Code WhatsApp",
+      "is_interactive": true
+    },
+    {
+      "file": "Favoris.dc.html",
+      "x": 3060,
+      "y": 3000,
+      "w": 430,
+      "h": 932,
+      "title": "15 · Favoris",
+      "is_interactive": true
+    },
+    {
+      "file": "Sejours.dc.html",
+      "x": 3570,
+      "y": 3000,
+      "w": 430,
+      "h": 932,
+      "title": "16 · Mes séjours",
+      "is_interactive": true
+    },
+    {
+      "file": "Localisation.dc.html",
+      "x": 0,
+      "y": 4500,
+      "w": 430,
+      "h": 932,
+      "title": "18 · Autoriser la localisation",
+      "is_interactive": true
+    },
+    {
+      "file": "Destination.dc.html",
+      "x": 510,
+      "y": 4500,
+      "w": 430,
+      "h": 932,
+      "title": "19 · Choisir une destination",
+      "is_interactive": true
+    },
+    {
+      "file": "AccueilSansPosition.dc.html",
+      "x": 1020,
+      "y": 4500,
+      "w": 430,
+      "h": 932,
+      "title": "20 · Accueil sans localisation",
+      "is_interactive": true
+    },
+    {
+      "file": "Profil.dc.html",
+      "x": 4080,
+      "y": 3000,
+      "w": 430,
+      "h": 932,
+      "title": "17 · Profil",
+      "is_interactive": true
+    },
+    {
+      "file": "Reservation.dc.html",
+      "x": 0,
+      "y": 6200,
+      "w": 430,
+      "h": 932,
+      "title": "21 · Réservation",
+      "is_interactive": true
+    },
+    {
+      "file": "Annulation.dc.html",
+      "x": 510,
+      "y": 6200,
+      "w": 430,
+      "h": 932,
+      "title": "22 · Annulation",
+      "is_interactive": true
+    },
+    {
+      "file": "AnnulationConfirmee.dc.html",
+      "x": 1020,
+      "y": 6200,
+      "w": 430,
+      "h": 932,
+      "title": "23 · Annulation confirmée",
+      "is_interactive": true
+    },
+    {
+      "file": "SupprimerCompte.dc.html",
+      "x": 1530,
+      "y": 6200,
+      "w": 430,
+      "h": 932,
+      "title": "24 · Supprimer le compte",
+      "is_interactive": true
+    },
+    {
+      "file": "Confidentialite.dc.html",
+      "x": 2040,
+      "y": 6200,
+      "w": 430,
+      "h": 932,
+      "title": "25 · Confidentialité et consentements",
+      "is_interactive": true
+    },
+    {
+      "file": "ResultatsChargement.dc.html",
+      "x": 0,
+      "y": 7960,
+      "w": 430,
+      "h": 932,
+      "title": "26 · Résultats : chargement",
+      "is_interactive": true
+    },
+    {
+      "file": "ResultatsVide.dc.html",
+      "x": 510,
+      "y": 7960,
+      "w": 430,
+      "h": 932,
+      "title": "27 · Résultats : aucun logement",
+      "is_interactive": true
+    },
+    {
+      "file": "ErreurReseau.dc.html",
+      "x": 1020,
+      "y": 7960,
+      "w": 430,
+      "h": 932,
+      "title": "28 · Erreur de connexion",
+      "is_interactive": true
+    },
+    {
+      "file": "FavorisVide.dc.html",
+      "x": 1530,
+      "y": 7960,
+      "w": 430,
+      "h": 932,
+      "title": "29 · Favoris vides",
+      "is_interactive": true
+    },
+    {
+      "file": "SejoursVide.dc.html",
+      "x": 2040,
+      "y": 7960,
+      "w": 430,
+      "h": 932,
+      "title": "30 · Séjours vides",
+      "is_interactive": true
+    },
+    {
+      "file": "Filtres.dc.html",
+      "x": 0,
+      "y": 9700,
+      "w": 430,
+      "h": 932,
+      "title": "31 · Filtres",
+      "is_interactive": true
+    },
+    {
+      "file": "ResultatsClim.dc.html",
+      "x": 510,
+      "y": 9700,
+      "w": 430,
+      "h": 932,
+      "title": "32 · Résultats : climatisé",
+      "is_interactive": true
+    },
+    {
+      "file": "ResultatsPrix.dc.html",
+      "x": 1020,
+      "y": 9700,
+      "w": 430,
+      "h": 932,
+      "title": "33 · Résultats : moins de 50 000",
+      "is_interactive": true
+    },
+    {
+      "file": "ConnexionErreur.dc.html",
+      "x": 1530,
+      "y": 9700,
+      "w": 430,
+      "h": 932,
+      "title": "34 · Connexion : numéro invalide",
+      "is_interactive": true
+    },
+    {
+      "file": "CodeErreur.dc.html",
+      "x": 2040,
+      "y": 9700,
+      "w": 430,
+      "h": 932,
+      "title": "35 · Code : code incorrect",
+      "is_interactive": true
+    },
+    {
+      "file": "AttenteDelai.dc.html",
+      "x": 0,
+      "y": 10752,
+      "w": 430,
+      "h": 932,
+      "title": "36 · Paiement : délai dépassé",
+      "is_interactive": true
+    },
+    {
+      "file": "Notifications.dc.html",
+      "x": 510,
+      "y": 10752,
+      "w": 430,
+      "h": 932,
+      "title": "37 · Notifications",
+      "is_interactive": true
+    },
+    {
+      "file": "ModifierProfil.dc.html",
+      "x": 1530,
+      "y": 10752,
+      "w": 430,
+      "h": 932,
+      "title": "38 · Modifier le profil",
+      "is_interactive": true
+    },
+    {
+      "file": "FavorisVisiteur.dc.html",
+      "x": 0,
+      "y": 11804,
+      "w": 430,
+      "h": 932,
+      "title": "39 · Favoris : visiteur",
+      "is_interactive": true
+    },
+    {
+      "file": "SejoursVisiteur.dc.html",
+      "x": 510,
+      "y": 11804,
+      "w": 430,
+      "h": 932,
+      "title": "40 · Séjours : visiteur",
+      "is_interactive": true
+    },
+    {
+      "file": "ProfilVisiteur.dc.html",
+      "x": 1020,
+      "y": 11804,
+      "w": 430,
+      "h": 932,
+      "title": "41 · Profil : visiteur",
+      "is_interactive": true
+    },
+    {
+      "file": "FavoriConnexion.dc.html",
+      "x": 1530,
+      "y": 11804,
+      "w": 430,
+      "h": 932,
+      "title": "42 · Favori : connexion requise",
+      "is_interactive": true
+    },
+    {
+      "file": "ConnexionCompte.dc.html",
+      "x": 2040,
+      "y": 11804,
+      "w": 430,
+      "h": 932,
+      "title": "43 · Connexion au compte",
+      "is_interactive": true
+    },
+    {
+      "file": "CodeCompte.dc.html",
+      "x": 2550,
+      "y": 11804,
+      "w": 430,
+      "h": 932,
+      "title": "44 · Code du compte",
+      "is_interactive": true
+    },
+    {
+      "file": "MainConnecte.dc.html",
+      "x": 0,
+      "y": 12856,
+      "w": 430,
+      "h": 932,
+      "title": "45 · Accueil : connecté",
+      "is_interactive": true
+    },
+    {
+      "file": "ResultatsConnecte.dc.html",
+      "x": 510,
+      "y": 12856,
+      "w": 430,
+      "h": 932,
+      "title": "46 · Résultats : connecté",
+      "is_interactive": true
+    },
+    {
+      "file": "FicheConnecte.dc.html",
+      "x": 1020,
+      "y": 12856,
+      "w": 430,
+      "h": 932,
+      "title": "47 · Fiche logement : connecté",
+      "is_interactive": true
+    },
+    {
+      "file": "DatesConnecte.dc.html",
+      "x": 1530,
+      "y": 12856,
+      "w": 430,
+      "h": 932,
+      "title": "48 · Dates et voyageurs : connecté",
+      "is_interactive": true
+    },
+    {
+      "file": "DestinationConnecte.dc.html",
+      "x": 2040,
+      "y": 12856,
+      "w": 430,
+      "h": 932,
+      "title": "49 · Choisir une destination : connecté",
+      "is_interactive": true
+    },
+    {
+      "file": "FiltresConnecte.dc.html",
+      "x": 2550,
+      "y": 12856,
+      "w": 430,
+      "h": 932,
+      "title": "50 · Filtres : connecté",
+      "is_interactive": true
+    },
+    {
+      "file": "ResultatsClimConnecte.dc.html",
+      "x": 0,
+      "y": 13908,
+      "w": 430,
+      "h": 932,
+      "title": "51 · Résultats : climatisé : connecté",
+      "is_interactive": true
+    },
+    {
+      "file": "ResultatsPrixConnecte.dc.html",
+      "x": 510,
+      "y": 13908,
+      "w": 430,
+      "h": 932,
+      "title": "52 · Résultats : moins de 50 000 : connecté",
+      "is_interactive": true
+    },
+    {
+      "file": "ResultatsChargementConnecte.dc.html",
+      "x": 1020,
+      "y": 13908,
+      "w": 430,
+      "h": 932,
+      "title": "53 · Résultats : chargement : connecté",
+      "is_interactive": true
+    },
+    {
+      "file": "ResultatsVideConnecte.dc.html",
+      "x": 1530,
+      "y": 13908,
+      "w": 430,
+      "h": 932,
+      "title": "54 · Résultats : aucun logement : connecté",
+      "is_interactive": true
+    },
+    {
+      "file": "MotDePasseOublie.dc.html",
+      "x": 2550,
+      "y": 13908,
+      "w": 430,
+      "h": 932,
+      "title": "55 · Mot de passe oublié",
+      "is_interactive": true
+    },
+    {
+      "file": "MotDePasseOublieCompte.dc.html",
+      "x": 3060,
+      "y": 13908,
+      "w": 430,
+      "h": 932,
+      "title": "56 · Mot de passe oublié : compte",
+      "is_interactive": true
+    },
+    {
+      "file": "Demande.dc.html",
+      "x": 2040,
+      "y": 10752,
+      "w": 430,
+      "h": 932,
+      "title": "57 · Récapitulatif de la demande",
+      "is_interactive": true
+    },
+    {
+      "file": "DemandeEnvoyee.dc.html",
+      "x": 2550,
+      "y": 10752,
+      "w": 430,
+      "h": 932,
+      "title": "58 · Demande envoyée, en attente",
+      "is_interactive": true
+    },
+    {
+      "file": "DemandeRefusee.dc.html",
+      "x": 3060,
+      "y": 10752,
+      "w": 430,
+      "h": 932,
+      "title": "59 · Demande refusée",
+      "is_interactive": true
+    },
+    {
+      "file": "DemandeExpiree.dc.html",
+      "x": 3570,
+      "y": 10752,
+      "w": 430,
+      "h": 932,
+      "title": "60 · Demande expirée",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "t1",
+      "x": 0,
+      "y": -260,
+      "w": 240,
+      "maxW": 4000,
+      "text": "Application voyageur : de la recherche au paiement",
+      "kind": "title1"
+    },
+    {
+      "id": "h1",
+      "x": 0,
+      "y": 1052,
+      "w": 420,
+      "text": "Hypothèses à valider avec Touré Ben Daouda : 1) prix en semaine et prix week-end (calendrier et fiche) ; 2) coordonnées de l'hôte et adresse exacte visibles après paiement ; 3) barème d'annulation du questionnaire v0.2 : 100 % à 72 h ou plus avant l'arrivée, 50 % de 24 h à moins de 72 h, 0 % en dessous de 24 h ; réservation sur demande : l'hôte a 12 h pour répondre, puis le voyageur a 30 min pour payer ; 4) aucune pièce d'identité demandée à la réservation ; 5) connexion par e-mail ou par WhatsApp au moment de réserver, et échanges avec l'hôte par WhatsApp, hors application.",
+      "fill": "orange"
+    },
+    {
+      "id": "h2",
+      "x": 510,
+      "y": 1052,
+      "w": 420,
+      "text": "Paiement Mobile Money (écrans 5 à 8) : Orange, MTN, Moov et Wave sont affichés dans l'attente de la confirmation du prestataire (CinetPay ?). Le paiement se fait après acceptation de l’hôte, dans les 30 minutes. États couverts : demande envoyée, refusée, expirée, attente de paiement avec compte à rebours, confirmé, échoué, délai dépassé.",
+      "fill": "blue"
+    },
+    {
+      "id": "h3",
+      "x": 1020,
+      "y": 1052,
+      "w": 420,
+      "text": "Android et iOS : mêmes composants et même mise en page sur les deux. Seuls la barre système et les zones de sécurité diffèrent, gérées à l'intégration.",
+      "fill": "teal"
+    },
+    {
+      "id": "t6",
+      "x": 0,
+      "y": 4240,
+      "w": 240,
+      "maxW": 1450,
+      "text": "Application voyageur : localisation et accueil adaptatif",
+      "kind": "title1"
+    },
+    {
+      "id": "h4",
+      "x": 0,
+      "y": 5560,
+      "w": 420,
+      "text": "Accueil adaptatif : l'écran 18 s'affiche juste après l'onboarding, sans connexion. Localisation acceptée : écran 1 (logements proches). Refusée ou ignorée : écran 20. « Changer » et « Aller ailleurs » de l'accueil ouvrent l'écran 19, puis la feuille Dates et voyageurs. La boîte d'autorisation du système n'est pas dessinée.",
+      "fill": "teal"
+    },
+    {
+      "id": "t5",
+      "x": 0,
+      "y": 2740,
+      "w": 240,
+      "maxW": 5020,
+      "text": "Application voyageur : lancement, onboarding, compte et espace personnel",
+      "kind": "title1"
+    },
+    {
+      "id": "t7",
+      "x": 0,
+      "y": 5940,
+      "w": 240,
+      "maxW": 2550,
+      "text": "Application voyageur : réservation, annulation et compte",
+      "kind": "title1"
+    },
+    {
+      "id": "n1",
+      "x": 0,
+      "y": 7260,
+      "w": 420,
+      "text": "À confirmer avec KASALYA : barème d'annulation et de remboursement (100 % à 72 h ou plus, 50 % de 24 h à moins de 72 h, 0 % en dessous, 100 % si l'hôte annule), délais de réponse (12 h) et de paiement (30 min), délai et moyen de remboursement, textes juridiques de confidentialité, données conservées après suppression du compte. Les montants et délais affichés sont des exemples.",
+      "fill": "orange"
+    },
+    {
+      "id": "t8",
+      "x": 0,
+      "y": 7700,
+      "w": 240,
+      "maxW": 2550,
+      "text": "Application voyageur : états de chargement, de liste vide et d'erreur",
+      "kind": "title1"
+    },
+    {
+      "id": "n2",
+      "x": 0,
+      "y": 8960,
+      "w": 420,
+      "text": "États d'interface pour l'intégration : chargement avec squelettes, aucun résultat, erreur de connexion, favoris vides, séjours vides. Les écrans 31 à 37 complètent le parcours : filtres, erreurs de numéro et de code, paiement hors délai, notifications.",
+      "fill": "teal"
+    },
+    {
+      "id": "p1",
+      "x": 1530,
+      "y": 4500,
+      "w": 420,
+      "text": "Prototype : ouvrir 9 · Lancement et appuyer sur Play pour jouer le parcours. Lancement, onboarding, localisation, accueil, résultats, fiche et dates sont accessibles sans connexion. Le bouton « Continuer » des dates ouvre la connexion par e-mail ou par WhatsApp (écran 13 ; code WhatsApp : écran 14 ; mot de passe oublié : écran 55), puis le récapitulatif de la demande (écran 57), la demande envoyée (écran 58) et, selon la réponse de l'hôte, le paiement, l'attente et la confirmation ou l'échec, ou la demande refusée ou expirée (écrans 59 et 60). Les onglets du bas relient Explorer, Favoris, Séjours et Profil ; en visiteur, ils mènent aux écrans 39 à 41, avec un bouton « Se connecter » (écrans 43 et 44, mot de passe oublié : écran 56, retour à l'accueil connecté, écran 45). Depuis Séjours, la réservation mène à l'annulation ; depuis Profil, à la confidentialité et à la suppression du compte. Sur Demande envoyée, un encadré « Prototype » simule la réponse de l'hôte ; sur Paiement en attente, un encadré « Prototype » simule la réponse de l'opérateur (confirmé, refusé ou délai dépassé). Les cases de consentement et de règles de la maison activent le bouton principal ; les puces de l'accueil et de Résultats mènent aux filtres.",
+      "fill": "blue"
+    },
+    {
+      "id": "t9",
+      "x": 0,
+      "y": 9440,
+      "w": 240,
+      "maxW": 2550,
+      "text": "Application voyageur : filtres, erreurs de saisie, délai de paiement et notifications",
+      "kind": "title1"
+    },
+    {
+      "id": "n3",
+      "x": 1020,
+      "y": 10752,
+      "w": 420,
+      "text": "Corrections issues de la revue UX : barème d'annulation unique sur Paiement, Annulation et Annulation confirmée (même règle que le back-office), consentement avec liens et décoché par défaut, bouton inactif tant que la case n'est pas cochée (Connexion, Paiement), rappel des règles de la maison sur Paiement, filtres reliés à l'écran 31, accueil allégé. Le voyageur sans WhatsApp se connecte par e-mail et mot de passe (écrans 13, 34, 43, mot de passe oublié : 55 et 56).",
+      "fill": "orange"
+    },
+    {
+      "id": "v1",
+      "x": 3060,
+      "y": 11804,
+      "w": 420,
+      "text": "Accès sans connexion (proposition à valider avec Touré) : le voyageur explore, voit les prix et choisit ses dates sans compte. La connexion (e-mail ou WhatsApp) est demandée au bouton « Continuer » des dates, avec rappel de la réservation et retour au récapitulatif de la demande. Favoris, Séjours, Profil et le cœur d'une fiche affichent un état « Se connecter » (écrans 39 à 42). Dans le prototype, la connexion lancée depuis un onglet ramène à l'accueil connecté (écran 45), dont la barre d'onglets mène aux écrans Favoris, Séjours et Profil du compte.",
+      "fill": "teal"
+    },
+    {
+      "id": "t10",
+      "x": -760,
+      "y": 12757,
+      "w": 240,
+      "maxW": 2980,
+      "text": "Application voyageur : parcours connecté (après la connexion au compte)",
+      "kind": "title1"
+    },
+    {
+      "id": "p2",
+      "x": 2040,
+      "y": 13908,
+      "w": 420,
+      "text": "Parcours connecté (écrans 45 à 54) : après la connexion par le bouton « Se connecter », le voyageur reste connecté. Accueil, résultats, filtres, destination, fiche et dates gardent la barre d'onglets du compte (Favoris, Séjours, Profil) et les retours vers l'accueil connecté. Sur la fiche, le cœur ouvre les favoris et « Continuer » des dates mène directement au récapitulatif de la demande, sans nouvelle connexion.",
+      "fill": "blue"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

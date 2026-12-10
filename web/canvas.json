@@ -1,0 +1,536 @@
+{
+  "artboards": [
+    {
+      "file": "Dashboard.dc.html",
+      "x": 1520,
+      "y": 8960,
+      "w": 1440,
+      "h": 1700,
+      "title": "26 · Tableau de bord, graphiques",
+      "is_interactive": true
+    },
+    {
+      "file": "Connexion.dc.html",
+      "x": 0,
+      "y": 420,
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Connexion, e-mail ou WhatsApp",
+      "is_interactive": true
+    },
+    {
+      "file": "MotDePasseOublie.dc.html",
+      "x": 4560,
+      "y": 420,
+      "w": 1440,
+      "h": 900,
+      "title": "48 · Mot de passe oublié",
+      "is_interactive": true
+    },
+    {
+      "file": "Inscription.dc.html",
+      "x": 1520,
+      "y": 420,
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Inscription, e-mail ou WhatsApp",
+      "is_interactive": true
+    },
+    {
+      "file": "ProfilCreation.dc.html",
+      "x": 3040,
+      "y": 420,
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Profil, étape 2/3",
+      "is_interactive": true
+    },
+    {
+      "file": "AbonnementDebut.dc.html",
+      "x": 6080,
+      "y": 420,
+      "w": 1440,
+      "h": 900,
+      "title": "53 · Inscription, étape 3/3, choisir l’offre",
+      "is_interactive": true
+    },
+    {
+      "file": "LogementsVide.dc.html",
+      "x": 0,
+      "y": 1440,
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Mes logements, premier accès",
+      "is_interactive": true
+    },
+    {
+      "file": "Logements.dc.html",
+      "x": 1520,
+      "y": 1440,
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Mes logements",
+      "is_interactive": true
+    },
+    {
+      "file": "LogementDetail.dc.html",
+      "x": 3040,
+      "y": 1440,
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Logement publié",
+      "is_interactive": true
+    },
+    {
+      "file": "LogementAttente.dc.html",
+      "x": 0,
+      "y": 2460,
+      "w": 1440,
+      "h": 900,
+      "title": "07 · Logement en attente de validation",
+      "is_interactive": true
+    },
+    {
+      "file": "Annonce1Infos.dc.html",
+      "x": 1520,
+      "y": 2460,
+      "w": 1440,
+      "h": 1180,
+      "title": "08 · Annonce, informations",
+      "is_interactive": true
+    },
+    {
+      "file": "Annonce2Photos.dc.html",
+      "x": 3040,
+      "y": 2460,
+      "w": 1440,
+      "h": 1100,
+      "title": "09 · Annonce, photos",
+      "is_interactive": true
+    },
+    {
+      "file": "Annonce3Equipements.dc.html",
+      "x": 0,
+      "y": 3760,
+      "w": 1440,
+      "h": 1000,
+      "title": "10 · Annonce, équipements et règles",
+      "is_interactive": true
+    },
+    {
+      "file": "Annonce4Prix.dc.html",
+      "x": 1520,
+      "y": 3760,
+      "w": 1440,
+      "h": 1000,
+      "title": "11 · Annonce, prix",
+      "is_interactive": true
+    },
+    {
+      "file": "Annonce5Recap.dc.html",
+      "x": 3040,
+      "y": 3760,
+      "w": 1440,
+      "h": 1000,
+      "title": "12 · Annonce, récapitulatif",
+      "is_interactive": true
+    },
+    {
+      "file": "Calendrier.dc.html",
+      "x": 1520,
+      "y": 4880,
+      "w": 1440,
+      "h": 900,
+      "title": "14 · Calendrier",
+      "is_interactive": true
+    },
+    {
+      "file": "Reservations.dc.html",
+      "x": 3040,
+      "y": 4880,
+      "w": 1440,
+      "h": 900,
+      "title": "15 · Réservations",
+      "is_interactive": true
+    },
+    {
+      "file": "ReservationDetailDemande.dc.html",
+      "x": 4560,
+      "y": 6920,
+      "w": 1440,
+      "h": 900,
+      "title": "54 · Réservation, demande à accepter",
+      "is_interactive": true
+    },
+    {
+      "file": "ReservationDetail.dc.html",
+      "x": 0,
+      "y": 5900,
+      "w": 1440,
+      "h": 900,
+      "title": "16 · Réservation confirmée",
+      "is_interactive": true
+    },
+    {
+      "file": "ReservationDetail016.dc.html",
+      "x": 1520,
+      "y": 5900,
+      "w": 1440,
+      "h": 900,
+      "title": "17 · Réservation acceptée, paiement en attente",
+      "is_interactive": true
+    },
+    {
+      "file": "ReservationDetail014.dc.html",
+      "x": 3040,
+      "y": 5900,
+      "w": 1440,
+      "h": 900,
+      "title": "18 · Réservation en cours",
+      "is_interactive": true
+    },
+    {
+      "file": "ReservationDetail017.dc.html",
+      "x": 0,
+      "y": 6920,
+      "w": 1440,
+      "h": 900,
+      "title": "19 · Réservation confirmée, appartement",
+      "is_interactive": true
+    },
+    {
+      "file": "ReservationDetail012.dc.html",
+      "x": 1520,
+      "y": 6920,
+      "w": 1440,
+      "h": 900,
+      "title": "20 · Réservation terminée",
+      "is_interactive": true
+    },
+    {
+      "file": "ReservationDetail009.dc.html",
+      "x": 3040,
+      "y": 6920,
+      "w": 1440,
+      "h": 900,
+      "title": "21 · Réservation annulée",
+      "is_interactive": true
+    },
+    {
+      "file": "Paiements.dc.html",
+      "x": 0,
+      "y": 7940,
+      "w": 1440,
+      "h": 900,
+      "title": "22 · Paiements, commission et versements",
+      "is_interactive": true
+    },
+    {
+      "file": "Notifications.dc.html",
+      "x": 1520,
+      "y": 7940,
+      "w": 1440,
+      "h": 900,
+      "title": "23 · Notifications",
+      "is_interactive": true
+    },
+    {
+      "file": "Profil.dc.html",
+      "x": 3040,
+      "y": 7940,
+      "w": 1440,
+      "h": 900,
+      "title": "24 · Mon profil",
+      "is_interactive": true
+    },
+    {
+      "file": "Confidentialite.dc.html",
+      "x": 0,
+      "y": 8960,
+      "w": 1440,
+      "h": 900,
+      "title": "25 · Confidentialité",
+      "is_interactive": true
+    },
+    {
+      "file": "LogementModif.dc.html",
+      "x": 0,
+      "y": 10680,
+      "w": 1440,
+      "h": 900,
+      "title": "27 · Logement · modification demandée",
+      "is_interactive": true
+    },
+    {
+      "file": "LogementRefusee.dc.html",
+      "x": 1520,
+      "y": 10680,
+      "w": 1440,
+      "h": 900,
+      "title": "28 · Logement · annonce refusée",
+      "is_interactive": true
+    },
+    {
+      "file": "LogementSuspendue.dc.html",
+      "x": 3040,
+      "y": 10680,
+      "w": 1440,
+      "h": 900,
+      "title": "29 · Logement · annonce suspendue",
+      "is_interactive": true
+    },
+    {
+      "file": "Abonnement.dc.html",
+      "x": 0,
+      "y": 11700,
+      "w": 1440,
+      "h": 1000,
+      "title": "30 · Mon abonnement · actif, historique",
+      "is_interactive": true
+    },
+    {
+      "file": "AbonnementDesactive.dc.html",
+      "x": 1520,
+      "y": 11700,
+      "w": 1440,
+      "h": 900,
+      "title": "31 · Mon abonnement · désactivé",
+      "is_interactive": true
+    },
+    {
+      "file": "SupprimerCompte.dc.html",
+      "x": 3040,
+      "y": 11700,
+      "w": 1440,
+      "h": 900,
+      "title": "32 · Supprimer mon compte",
+      "is_interactive": true
+    },
+    {
+      "file": "SupprimerCompteBloque.dc.html",
+      "x": 0,
+      "y": 12820,
+      "w": 1440,
+      "h": 900,
+      "title": "33 · Suppression impossible",
+      "is_interactive": true
+    },
+    {
+      "file": "Verification.dc.html",
+      "x": 1520,
+      "y": 12820,
+      "w": 1440,
+      "h": 900,
+      "title": "34 · Pièces de vérification, validées",
+      "is_interactive": true
+    },
+    {
+      "file": "VerificationEnCours.dc.html",
+      "x": 3040,
+      "y": 12820,
+      "w": 1440,
+      "h": 900,
+      "title": "35 · Pièces de vérification, refus",
+      "is_interactive": true
+    },
+    {
+      "file": "LogementEdition.dc.html",
+      "x": 0,
+      "y": 13840,
+      "w": 1440,
+      "h": 1160,
+      "title": "36 · Modifier une annonce publiée",
+      "is_interactive": true
+    },
+    {
+      "file": "AbonnementBientot.dc.html",
+      "x": 1520,
+      "y": 13840,
+      "w": 1440,
+      "h": 1060,
+      "title": "37 · Mon abonnement · expire bientôt",
+      "is_interactive": true
+    },
+    {
+      "file": "AbonnementExpire.dc.html",
+      "x": 3040,
+      "y": 13840,
+      "w": 1440,
+      "h": 1060,
+      "title": "38 · Mon abonnement · expiré",
+      "is_interactive": true
+    },
+    {
+      "file": "VerificationVide.dc.html",
+      "x": 0,
+      "y": 15120,
+      "w": 1440,
+      "h": 900,
+      "title": "39 · Pièces de vérification, à fournir",
+      "is_interactive": true
+    },
+    {
+      "file": "DashboardAbonnementBientot.dc.html",
+      "x": 0,
+      "y": 16140,
+      "w": 1440,
+      "h": 1780,
+      "title": "40 · Tableau de bord · abonnement bientôt expiré",
+      "is_interactive": true
+    },
+    {
+      "file": "DashboardAbonnementExpire.dc.html",
+      "x": 1520,
+      "y": 16140,
+      "w": 1440,
+      "h": 1780,
+      "title": "41 · Tableau de bord · abonnement expiré",
+      "is_interactive": true
+    },
+    {
+      "file": "NotificationsAbonnementBientot.dc.html",
+      "x": 3040,
+      "y": 16140,
+      "w": 1440,
+      "h": 900,
+      "title": "42 · Notifications · rappel d’expiration",
+      "is_interactive": true
+    },
+    {
+      "file": "NotificationsAbonnementExpire.dc.html",
+      "x": 0,
+      "y": 17980,
+      "w": 1440,
+      "h": 900,
+      "title": "43 · Notifications · abonnement expiré",
+      "is_interactive": true
+    },
+    {
+      "file": "DashboardMobile.dc.html",
+      "x": 0,
+      "y": 19160,
+      "w": 430,
+      "h": 2707,
+      "title": "44 · Mobile · Tableau de bord",
+      "is_interactive": true
+    },
+    {
+      "file": "ReservationsMobile.dc.html",
+      "x": 510,
+      "y": 19160,
+      "w": 430,
+      "h": 1700,
+      "title": "45 · Mobile · Réservations",
+      "is_interactive": true
+    },
+    {
+      "file": "PaiementsMobile.dc.html",
+      "x": 1020,
+      "y": 19160,
+      "w": 430,
+      "h": 1673,
+      "title": "46 · Mobile · Paiements",
+      "is_interactive": true
+    },
+    {
+      "file": "NotificationsMobile.dc.html",
+      "x": 1530,
+      "y": 19160,
+      "w": 430,
+      "h": 932,
+      "title": "47 · Mobile · Notifications",
+      "is_interactive": true
+    },
+    {
+      "file": "AbonnementOffres.dc.html",
+      "x": 1520,
+      "y": 17980,
+      "w": 1440,
+      "h": 1000,
+      "title": "48 · Les offres Classique et Premium",
+      "is_interactive": true
+    },
+    {
+      "file": "AbonnementPaiement.dc.html",
+      "x": 0,
+      "y": 21987,
+      "w": 1440,
+      "h": 900,
+      "title": "49 · Payer Premium, paiement automatique",
+      "is_interactive": true
+    },
+    {
+      "file": "LogementsSansAbonnement.dc.html",
+      "x": 1520,
+      "y": 21987,
+      "w": 1440,
+      "h": 900,
+      "title": "50 · Mes logements, limite de 3 annonces (Classique)",
+      "is_interactive": true
+    },
+    {
+      "file": "CalendrierReserver.dc.html",
+      "x": 3040,
+      "y": 21987,
+      "w": 1440,
+      "h": 900,
+      "title": "51 · Calendrier, réserver pour un voyageur",
+      "is_interactive": true
+    },
+    {
+      "file": "ReservationDetail020.dc.html",
+      "x": 4560,
+      "y": 21987,
+      "w": 1440,
+      "h": 900,
+      "title": "52 · Réservation KS-2412-020, créée par le propriétaire",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "t1",
+      "x": 0,
+      "y": 40,
+      "w": 240,
+      "maxW": 1400,
+      "text": "KASALYA, espace propriétaire web",
+      "kind": "title1"
+    },
+    {
+      "id": "n1",
+      "x": 10,
+      "y": -251,
+      "w": 420,
+      "text": "Périmètre MVP : profil, logements, photos, prix, disponibilités, réservations et paiements en lecture seule. Tableau de bord avec graphiques ajouté sur demande (prévu en V2, à valider avec KASALYA). Pas d’avis ni de messagerie : le voyageur et l’hôte échangent sur WhatsApp, hors application.",
+      "fill": "orange"
+    },
+    {
+      "id": "n2",
+      "x": 500,
+      "y": -332,
+      "w": 520,
+      "text": "Points à confirmer avec Touré Ben Daouda : prix semaine et week-end (si inclus dans le MVP) ; assiette de la commission ; ce qui est public sur le profil ; canal des notifications (cloche, WhatsApp, e-mail) ; rôle gestionnaire. Règles issues du questionnaire v0.2, à valider : réservation sur demande (le propriétaire a 12 h pour répondre, puis le voyageur a 30 min pour payer, dates bloquées pour lui) ; arrivée dès 14 h, départ avant 12 h ; réservation jusqu’à 6 mois à l’avance ; annulation voyageur remboursée à 100 % à 72 h ou plus, 50 % de 24 h à moins de 72 h, 0 % en dessous ; annulation propriétaire exceptionnelle avec motif et justificatifs, voyageur remboursé à 100 % ; commission sur le prix de l’hébergement, Classique 12 % (1-2 nuits), 10 % (3-7), 8 % (8 et plus), Premium 10 %, 8 %, 6 % ; versement 5 jours ouvrés après la fin du séjour, manuel au lancement ; offre Classique gratuite (3 annonces actives) et Premium facultative à 10 000 FCFA pour 30 jours, renouvelable automatiquement ou à la main, activée par KASALYA après vérification du paiement, rappel 7 jours avant, retour à Classique à l’expiration (annonces au-delà de 3 masquées, non supprimées) ; compte inactif supprimé après 12 mois avec préavis de 30 jours. Modification d’une annonce publiée : titre, description, prix, équipements, règles et horaires en ligne tout de suite ; photos, type, quartier, adresse et capacité revérifiés par KASALYA, annonce actuelle visible en attendant. Pièces : identité et justificatif du logement. Connexion : e-mail ou WhatsApp.",
+      "fill": "orange"
+    },
+    {
+      "id": "p1",
+      "x": 1090,
+      "y": -251,
+      "w": 520,
+      "text": "Parcours : Inscription, Profil, puis Mes logements et Créer une annonce en 5 étapes, Soumettre pour validation par KASALYA. Ensuite Calendrier (bloquer ou libérer des dates), Réservations (une fiche par statut) et Paiements. Toutes les maquettes sont cliquables. Après la revue UX : fiches logement, filtres de réservations, calendrier à deux états (réservé, bloqué), minimum de 5 photos, notifications.",
+      "fill": "blue"
+    },
+    {
+      "id": "n3",
+      "x": 0,
+      "y": 19000,
+      "w": 820,
+      "text": "Version mobile (430 px) de l’espace propriétaire : tableau de bord, réservations, paiements et notifications, avec une barre d’onglets en bas. Les écrans bureau restent la référence pour les autres pages. [PROPOSITION, À CONFIRMER AVEC KASALYA]",
+      "fill": "blue"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

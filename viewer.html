@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>KASALYA — Maquettes — Revue des maquettes</title>
+<script src="surfaces.js"></script>
+<script>
+/* Verrou : un viewer ouvert sans être passé par la page de code n'affiche
+   rien. Inline et en tête — `guard.js` n'est PAS utilisable ici, puisqu'il
+   renvoie justement les écrans vers ce viewer : il bouclerait. */
+(function(){
+  try { if (sessionStorage.getItem('kasalya-maquettes-review-unlocked') !== '1') location.replace('index.html'); }
+  catch (e) { /* sessionStorage indisponible : on laisse passer plutôt que de bloquer. */ }
+})();
+</script>
+<style>
+  :root{
+    --ink:#345660; --ink-rgb:52, 86, 96;
+    --accent:#007f9d; --accent-rgb:0, 127, 157;
+    --bg:#f5f5f5; --card:#ffffff;
+    --fg:#1f2937; --fg-muted:#64748b; --fg-subtle:#94a3b8;
+    --border:#e4e7ec; --bezel:#1f2937;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+
+  /* --- Barre de revue ---------------------------------------------------- */
+  .bar{
+    flex:none;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    padding:9px 16px;background:var(--card);
+    border-bottom:1px solid var(--border);
+  }
+  .bar img{height:22px;width:auto;flex:none;}
+  .ttl{flex:none;max-width:26ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+       font-size:13.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);}
+  .sep{width:1px;align-self:stretch;background:var(--border);}
+
+  .tabs{display:flex;gap:4px;}
+  .tab{
+    border:0;background:none;cursor:pointer;padding:7px 11px;border-radius:9px;
+    font:inherit;font-size:13px;font-weight:650;color:var(--fg-muted);
+    white-space:nowrap;
+  }
+  .tab:hover{background:#f2f4f7;color:var(--ink);}
+  .tab[aria-current="true"]{background:var(--ink);color:#fff;}
+
+  .pick{display:flex;align-items:center;gap:6px;min-width:0;}
+  select{
+    font:inherit;font-size:13px;font-weight:600;color:var(--fg);
+    padding:7px 10px;border:1px solid var(--border);border-radius:9px;
+    background:#fbfcfd;max-width:min(30vw,300px);
+  }
+  select:focus{outline:none;border-color:var(--accent);}
+  .step{
+    border:1px solid var(--border);background:#fbfcfd;cursor:pointer;
+    width:30px;height:30px;border-radius:9px;font:inherit;font-size:15px;
+    color:var(--fg-muted);line-height:1;
+  }
+  .step:hover:not(:disabled){border-color:var(--ink);color:var(--ink);}
+  .step:disabled{opacity:.4;cursor:default;}
+  .count{font-size:12px;color:var(--fg-subtle);font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+  .devices{display:flex;gap:3px;background:#f2f4f7;padding:3px;border-radius:10px;}
+  .dev{
+    border:1px solid transparent;background:none;cursor:pointer;padding:5px 9px;border-radius:7px;
+    font:inherit;font-size:12px;font-weight:650;color:var(--fg-muted);white-space:nowrap;
+  }
+  .dev[aria-pressed="true"]{background:var(--card);color:var(--ink);border-color:var(--border);}
+
+  .grow{flex:1 1 auto;}
+  .ghost{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid var(--border);background:var(--card);cursor:pointer;
+    padding:7px 13px;border-radius:9px;font:inherit;font-size:12.5px;font-weight:650;
+    color:var(--fg-muted);white-space:nowrap;
+  }
+  .ghost:hover{border-color:var(--ink);color:var(--ink);}
+  .ghost svg{flex:none;}
+
+  /* --- Repli de la barre -------------------------------------------------- */
+  .bar.is-hidden{display:none;}
+  #hideBar{margin-left:auto;}
+  .reveal{
+    display:none;align-items:center;gap:6px;
+    position:fixed;top:10px;right:16px;z-index:40;
+    border:1px solid var(--border);background:var(--card);cursor:pointer;
+    padding:7px 13px;border-radius:9px;font:inherit;font-size:12.5px;font-weight:650;
+    color:var(--fg-muted);box-shadow:0 2px 10px rgba(0,0,0,.14);
+  }
+  .reveal.show{display:inline-flex;}
+  .reveal:hover{border-color:var(--ink);color:var(--ink);}
+  .reveal svg{flex:none;}
+
+  /* --- Scène ------------------------------------------------------------- */
+  .stage{
+    flex:1 1 auto;min-height:0;overflow:auto;
+    display:flex;align-items:flex-start;justify-content:center;
+  }
+  .stage.framed{padding:22px 16px;}
+  .wrap{flex:none;}
+  .shell{transform-origin:top left;background:var(--card);box-sizing:content-box;}
+  .stage.framed .shell{
+    border:9px solid var(--bezel);border-radius:40px;overflow:hidden;
+  }
+  .stage.full{padding:0;}
+  .stage.full .wrap,.stage.full .shell{width:100%;height:100%;}
+  iframe{display:block;width:100%;height:100%;border:0;background:#fff;}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%);
+    background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;
+    font-size:13px;font-weight:600;opacity:0;pointer-events:none;
+    transition:opacity 220ms ease-in-out;
+  }
+  .toast.show{opacity:1;}
+
+  @media (max-width:1240px){
+    .sep,.count{display:none;}
+    .bar{gap:8px;}
+    select{max-width:min(24vw,220px);}
+  }
+  @media (max-width:760px){
+    .bar{gap:10px;padding:8px 11px;}
+    .sep,.count{display:none;}
+    /* Sur un écran de téléphone, le châssis n'a plus de sens : il réduirait
+       une maquette déjà à l'étroit. La scène prend toute la place. */
+    .stage.framed{padding:0;}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <strong class="ttl" title="KASALYA — Maquettes">KASALYA — Maquettes</strong>
+  <div class="sep" id="sepSurfaces"></div>
+  <nav class="tabs" id="tabs" aria-label="Surfaces"></nav>
+  <div class="sep"></div>
+  <div class="pick">
+    <button class="step" id="prev" title="Écran précédent" aria-label="Écran précédent">&#8249;</button>
+    <select id="screen" aria-label="Choisir un écran"></select>
+    <button class="step" id="next" title="Écran suivant" aria-label="Écran suivant">&#8250;</button>
+    <span class="count" id="count"></span>
+  </div>
+  <span class="grow"></span>
+  <div class="devices" id="devices" role="group" aria-label="Format d'affichage"></div>
+  <button class="ghost" id="copy">Copier le lien</button>
+  <button class="ghost" id="hideBar" title="Masquer la barre de revue">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>
+    Masquer la barre
+  </button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="wrap" id="wrap"><div class="shell" id="shell"><iframe id="frame" title="Maquette"></iframe></div></div>
+</main>
+
+<button class="reveal" id="showBar" title="Afficher la barre de revue">
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+  Afficher la barre
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var H = window.__HANDOFF || {surfaces:[]};
+  var KEY = 'kasalya-maquettes-review-unlocked';
+
+  var DEVICES = [
+    {id:'phone',   label:'Téléphone',       w:390, h:844},
+    {id:'phone-l', label:'Grand téléphone', w:430, h:932},
+    {id:'tablet',  label:'Tablette',        w:834, h:1112},
+    {id:'desktop', label:'Plein écran',     w:0,   h:0}
+  ];
+  /* Deux mesures, parce qu'une seule se trompe.
+       FITS_PHONE    — l'écran déborde-t-il horizontalement d'un téléphone ?
+                       S'il déborde, c'est du desktop, sans appel.
+       PHONE_CONTENT — mais « ne pas déborder » ne suffit pas : un écran
+                       entièrement fluide (un backoffice sans largeur déclarée)
+                       tient dans 430 px comme il tiendrait dans 2000. On le
+                       remesure donc au large : une vraie maquette mobile reste
+                       étroite (son cadre est fixe), un écran fluide s'étale. */
+  var FRAME_BORDER = 9; /* doit correspondre à la bordure CSS .stage.framed .shell */
+  var FITS_PHONE = 470;
+  var PHONE_CONTENT = 560;
+
+  var tabs   = document.getElementById('tabs');
+  var sepS   = document.getElementById('sepSurfaces');
+  var picker = document.getElementById('screen');
+  var count  = document.getElementById('count');
+  var devBox = document.getElementById('devices');
+  var stage  = document.getElementById('stage');
+  var wrap   = document.getElementById('wrap');
+  var shell  = document.getElementById('shell');
+  var frame  = document.getElementById('frame');
+  var toastEl= document.getElementById('toast');
+  var barEl  = document.querySelector('.bar');
+  var hideBarBtn = document.getElementById('hideBar');
+  var showBarBtn = document.getElementById('showBar');
+
+  var surface = null, screenPath = '', device = null, syncing = false;
+
+  function store(k, v){ try{ sessionStorage.setItem(KEY+':'+k, v); }catch(e){} }
+  function recall(k){ try{ return sessionStorage.getItem(KEY+':'+k); }catch(e){ return null; } }
+
+  function toast(msg){
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    setTimeout(function(){ toastEl.classList.remove('show'); }, 1800);
+  }
+
+  /* --- Repli de la barre de revue -----------------------------------------
+     Pour regarder une maquette sans la barre d'outils (capture d'écran,
+     démonstration). Le bouton de retour reste accessible hors de la barre,
+     sans quoi la masquer serait sans retour. Le choix tient pour la session,
+     comme le format d'affichage. */
+  function setBarHidden(hidden){
+    barEl.classList.toggle('is-hidden', hidden);
+    showBarBtn.classList.toggle('show', hidden);
+    store('barHidden', hidden ? '1' : '0');
+    layout();
+  }
+
+  function byId(id){
+    for (var i=0;i<H.surfaces.length;i++) if (H.surfaces[i].id===id) return H.surfaces[i];
+    return null;
+  }
+  function surfaceOf(path){
+    for (var i=0;i<H.surfaces.length;i++){
+      var s = H.surfaces[i];
+      for (var j=0;j<s.screens.length;j++) if (s.screens[j].path===path) return s;
+    }
+    return null;
+  }
+  function deviceById(id){
+    for (var i=0;i<DEVICES.length;i++) if (DEVICES[i].id===id) return DEVICES[i];
+    return DEVICES[DEVICES.length-1];
+  }
+
+  /* --- Mode d'affichage -------------------------------------------------
+     Trois origines, dans cet ordre : le choix de l'utilisateur pendant cette
+     session, la mesure déjà faite pour cette surface, puis l'estimation du
+     manifeste. `auto` démarre volontairement étroit : un écran mobile montré
+     large s'étire laidement, alors qu'un écran large montré étroit se repère
+     immédiatement par son débordement — et se corrige sans que l'œil ait vu
+     passer la mauvaise version. */
+  function initialDevice(s){
+    var chosen = recall('dev:'+s.id) || recall('fit:'+s.id);
+    if (chosen) return deviceById(chosen);
+    if (s.view === 'phone')   return deviceById('phone-l');
+    if (s.view === 'desktop') return deviceById('desktop');
+    return deviceById('phone-l');
+  }
+
+  function widestElement(doc){
+    /* La largeur du contenu, pas celle du cadre : `body` fait toujours la
+       largeur de la fenêtre, donc le mesurer ne dirait jamais rien. */
+    var els = doc.querySelectorAll('body *'), w = 0;
+    for (var i = 0; i < els.length && i < 400; i++){
+      var r = els[i].getBoundingClientRect();
+      if (r.width > w) w = r.width;
+    }
+    return w;
+  }
+
+  function probe(){
+    if (!surface || surface.view !== 'auto' || recall('fit:'+surface.id)) return;
+    var doc;
+    try { doc = frame.contentDocument; } catch(e){ return; }
+    if (!doc || !doc.documentElement || !doc.body) return;
+
+    var narrow = Math.max(doc.documentElement.scrollWidth, doc.body.scrollWidth);
+    if (!narrow) return;
+
+    var fit;
+    if (narrow > FITS_PHONE){
+      fit = 'desktop';                       /* déborde d'un téléphone */
+    } else {
+      /* Remesure au large, hors de vue : lire un rectangle force le recalcul
+         de mise en page, donc une seule passe suffit — et l'écran n'est pas
+         rechargé. */
+      var prevW = shell.style.width, prevH = shell.style.height;
+      stage.style.visibility = 'hidden';
+      shell.style.width = '1200px'; shell.style.height = '900px';
+      var wide = widestElement(doc);
+      shell.style.width = prevW; shell.style.height = prevH;
+      stage.style.visibility = '';
+      fit = (wide && wide > PHONE_CONTENT) ? 'desktop' : 'phone-l';
+    }
+
+    store('fit:'+surface.id, fit);
+    if (!recall('dev:'+surface.id)) setDevice(deviceById(fit), false);
+    layout();
+  }
+
+  /* --- Artboards à taille fixe (export « bureau ») -----------------------
+     Certains écrans « desktop » ne sont pas des pages fluides en apparence :
+     ils portent un unique conteneur racine bridé à une taille de pixels
+     fixe (ex. ow-root, bo-root…, largeur 1440, hauteur variable) avec un
+     overflow caché — mais leur grille interne (barre latérale fixe +
+     contenu en 1fr) est, elle, déjà conçue pour s'adapter. On lève donc le
+     bridage (largeur 100 %, hauteur libre) au lieu de zoomer ou de cadrer :
+     la grille se réorganise alors comme une vraie page responsive. */
+  function makeFluid(){
+    if (!surface) return;
+    var doc;
+    try { doc = frame.contentDocument; } catch(e){ return; }
+    if (!doc || !doc.body) return;
+    var els = doc.querySelectorAll('[style]');
+    for (var i=0;i<els.length;i++){
+      var el = els[i], st = el.style;
+      var w = parseInt(st.width, 10), h = parseInt(st.height, 10);
+      if (st.width && st.width.indexOf('px') > -1 && w >= 1200 &&
+          st.height && st.height.indexOf('px') > -1 && h > 0){
+        if (!el.dataset.ksFluid){
+          /* Les graphiques SVG à viewBox (width="100%") grossissent tout
+             leur contenu — texte compris — avec leur conteneur. On mesure
+             donc leur largeur AVANT de libérer la grille (le root est
+             encore à sa taille native ici) pour la leur replafonner après :
+             eux seuls restent bridés, le reste de la page (barre latérale,
+             en-tête, cartes) continue de remplir toute la fenêtre. */
+          var charts = el.querySelectorAll('svg[viewBox][width="100%"]');
+          var chartCaps = [];
+          for (var j=0;j<charts.length;j++) chartCaps.push(charts[j].getBoundingClientRect().width);
+
+          /* min-height:100% ne se résout que si TOUS les ancêtres jusqu'à
+             html ont eux-mêmes une hauteur définie — sinon ce réglage est
+             silencieusement ignoré et le conteneur reprend sa taille de
+             contenu, barre latérale tronquée au-dessus d'un grand vide
+             blanc. Le gabarit de ces maquettes insère toujours un ou
+             plusieurs conteneurs (ex. #dc-root, .sc-host) entre body et
+             l'artboard, en hauteur « auto » : on les traverse un par un. */
+          doc.documentElement.style.setProperty('height', '100%', 'important');
+          doc.body.style.setProperty('height', '100%', 'important');
+          doc.body.style.setProperty('margin', '0', 'important');
+          for (var p = el.parentElement; p && p !== doc.body; p = p.parentElement){
+            /* height (pas seulement min-height) : un pourcentage ne se
+               résout que si la hauteur du parent est elle-même spécifiée
+               explicitement dans la cascade — min-height seul laisse le
+               parent "auto" aux yeux de CSS, même si son rendu se trouve
+               être plus grand. */
+            p.style.setProperty('height', '100%', 'important');
+          }
+          el.style.setProperty('width', '100%', 'important');
+          /* Hauteur bridée (pas "auto") : la grille (barre latérale +
+             en-tête + contenu) occupe alors exactement une hauteur de
+             fenêtre, identique sur tous les écrans, et ne défile jamais
+             elle-même — l'overflow:hidden d'origine le garantit déjà.
+             C'est <main> (prévu pour, via son min-height:0 déjà présent
+             dans la feuille de style de la maquette) qui défile seul :
+             la barre latérale reste ainsi fixe quand le contenu défile. */
+          el.style.setProperty('height', '100%', 'important');
+
+          var main = el.querySelector('main');
+          if (main) main.style.setProperty('overflow', 'auto', 'important');
+
+          for (var j=0;j<charts.length;j++){
+            if (chartCaps[j] > 0){
+              charts[j].style.setProperty('max-width', chartCaps[j] + 'px', 'important');
+              charts[j].style.setProperty('margin-left', 'auto', 'important');
+              charts[j].style.setProperty('margin-right', 'auto', 'important');
+            }
+          }
+
+          applyBootstrap(doc, el);
+
+          el.dataset.ksFluid = '1';
+        }
+        return;
+      }
+    }
+  }
+
+  /* --- Bootstrap : barre latérale, rangées de cartes ----------------------
+     Chargé uniquement par ce viewer, jamais écrit dans les écrans de la
+     maquette sur disque (AGENTS.md : ces écrans restent un livrable figé,
+     en CSS natif, sans framework). Deux composants Bootstrap remplacent
+     nos adaptations JS précédentes, avec le responsive piloté par ses
+     propres media queries plutôt que recalculé à chaque bascule de
+     format :
+       - la barre latérale devient un offcanvas-lg (tiroir sous 992px,
+         barre statique au-delà, exactement le seuil "lg" de Bootstrap) ;
+       - les rangées « chiffres clés » (repeat(N, minmax(0,1fr)) — jamais
+         utilisé ailleurs pour une grille à nombre de colonnes imposé,
+         vérifié sur les 134 écrans) passent en row + row-cols-1
+         row-cols-sm-2 row-cols-xl-4.
+     (Le troisième motif demandé, .table-responsive sur les tableaux, s'est
+     révélé déjà natif — voir plus bas — et en plus dangereux à injecter : il
+     a été laissé de côté.) */
+  var BOOTSTRAP_CSS = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css';
+  var BOOTSTRAP_JS  = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js';
+  var GRID_STACK_RE = /^repeat\(\d+,\s*minmax\(0(?:px)?,\s*1fr\)\)$/;
+  var bsSeq = 0;
+
+  function applyBootstrap(doc, el){
+    if (doc.getElementById('ks-bs-css')) return;
+
+    var link = doc.createElement('link');
+    link.id = 'ks-bs-css'; link.rel = 'stylesheet'; link.href = BOOTSTRAP_CSS;
+    doc.head.appendChild(link);
+
+    /* Sous 992px, la barre latérale sort de la grille (position fixed,
+       tiroir Bootstrap) : la colonne qu'elle y réservait doit être rendue
+       au contenu, sans quoi un vide de 264px reste à gauche de l'écran. */
+    var style = doc.createElement('style');
+    style.id = 'ks-bs-style';
+    style.textContent =
+      '@media (max-width:991.98px){' +
+      '.ow-root,.bo-root{grid-template-columns:minmax(0,1fr)!important}' +
+      '.ow-top,.bo-top,.ow-root main,.bo-root main{grid-column:1!important}' +
+      '}';
+    doc.head.appendChild(style);
+
+    var script = doc.createElement('script');
+    script.id = 'ks-bs-js'; script.src = BOOTSTRAP_JS;
+    doc.body.appendChild(script);
+
+    var id = 'ksOffcanvas' + (++bsSeq);
+    var side = el.querySelector('aside.ks-sidebar');
+    var toggle = el.querySelector('.ks-sbtoggle');
+    if (side){
+      /* Capturé avant les classes offcanvas : au-delà de 992px, Bootstrap force
+         background-color:transparent!important sur .offcanvas-lg (pensé pour une
+         barre de nav), ce qui efface le fond propre de la sidebar et rend son texte
+         clair invisible sur la page blanche derrière. On le restaure juste après. */
+      var sideBg = doc.defaultView.getComputedStyle(side).backgroundColor;
+
+      /* Pas la classe "offcanvas" seule : sa règle position:fixed;visibility:hidden
+         est inconditionnelle (hors media query) dans Bootstrap. Seule "offcanvas-lg"
+         porte le comportement responsive (tiroir <992px, statique >=992px). */
+      side.classList.add('offcanvas-lg', 'offcanvas-start');
+      side.style.setProperty('background-color', sideBg, 'important');
+      side.id = id;
+      side.tabIndex = -1;
+      if (toggle){
+        /* Retire le "for" : sinon le clic activerait aussi l'ancienne case
+           à cocher ow/bo (repli en rail d'icônes), en plus du tiroir
+           Bootstrap — les deux mécanismes se marcheraient dessus. */
+        toggle.removeAttribute('for');
+        toggle.setAttribute('role', 'button');
+        toggle.setAttribute('data-bs-toggle', 'offcanvas');
+        toggle.setAttribute('data-bs-target', '#' + id);
+        toggle.setAttribute('aria-controls', id);
+      }
+    }
+
+    /* repeat(N, minmax(0,1fr)) sert aussi, ailleurs dans les maquettes, à des
+       mises en page à 2 colonnes qui n'ont rien de « chiffres clés » (ex. la
+       paire de graphiques du tableau de bord) : leur forcer row-cols-xl-4
+       écraserait 2 cartes sur 4 colonnes, laissant la moitié de la ligne
+       vide. Seules les rangées KPI portent aria-label="Chiffres clés" —
+       vérifié sur les 4 écrans tableau de bord qui en ont une. */
+    var grids = el.querySelectorAll('section[aria-label="Chiffres clés"][style*="repeat("]');
+    for (var i=0;i<grids.length;i++){
+      var g = grids[i];
+      var cur = (g.style.gridTemplateColumns || '').replace(/\s+/g,' ').trim();
+      if (!GRID_STACK_RE.test(cur)) continue;
+      /* .row de Bootstrap n'a d'écart vertical (--bs-gutter-y) que si on le
+         demande : par défaut il vaut 0, donc une carte qui passe à la ligne
+         (ex. la 5e sur row-cols-xl-4) colle contre la rangée au-dessus. On
+         reprend l'écart du grid d'origine dans les deux sens. */
+      var gap = g.style.gap || '20px';
+      g.style.removeProperty('display');
+      g.style.removeProperty('grid-template-columns');
+      g.style.removeProperty('gap');
+      g.style.setProperty('--bs-gutter-x', gap);
+      g.style.setProperty('--bs-gutter-y', gap);
+      g.classList.add('row', 'row-cols-1', 'row-cols-sm-2', 'row-cols-xl-4');
+      var kids = g.children;
+      for (var k=0;k<kids.length;k++) kids[k].classList.add('col');
+    }
+
+    /* Pas de wrapper .table-responsive : chaque <table> des maquettes est déjà
+       enveloppée nativement dans <div class="ks-tablewrap"> (overflow-x:auto
+       posé par le design system, ds/kasalya/components/bundle.css), vérifié sur
+       les 21 écrans qui ont un tableau — le scroll horizontal existe déjà sans
+       Bootstrap. Déplacer le nœud <table> dans un wrapper créé ici le sortirait
+       de l'arbre que React (support.js) continue de suivre : au re-rendu
+       suivant de l'écran (ex. une recherche sur Utilisateurs), React tente un
+       removeChild sur un nœud qui n'est plus son enfant direct et plante. */
+  }
+
+  function layout(){
+    if (!device) return;
+    if (device.w === 0){
+      stage.className = 'stage full';
+      shell.style.transform = ''; shell.style.width = ''; shell.style.height = '';
+      wrap.style.width = ''; wrap.style.height = '';
+      return;
+    }
+    stage.className = 'stage framed';
+    /* Le châssis garde ses dimensions logiques — l'écran est bien rendu en
+       390px de large — et c'est la mise à l'échelle qui le fait tenir dans la
+       fenêtre. Redimensionner l'iframe fausserait la maquette.
+       La bordure du cadre (FRAME_BORDER) s'ajoute à côté de cette largeur
+       (.shell est en box-sizing:content-box) : en border-box elle aurait
+       grignoté la largeur de l'iframe, et la page chargée — de largeur fixe —
+       aurait alors débordé de son propre cadre, d'où un défilement horizontal
+       parasite qui fait « glisser » la maquette au toucher. */
+    var availW = stage.clientWidth  - 32;
+    var availH = stage.clientHeight - 44;
+    var scale = Math.min(1, availW / (device.w + FRAME_BORDER*2), availH / (device.h + FRAME_BORDER*2));
+    if (!isFinite(scale) || scale <= 0) scale = 1;
+    shell.style.width  = device.w + 'px';
+    shell.style.height = device.h + 'px';
+    shell.style.transform = 'scale(' + scale + ')';
+    wrap.style.width  = Math.round((device.w + FRAME_BORDER*2) * scale) + 'px';
+    wrap.style.height = Math.round((device.h + FRAME_BORDER*2) * scale) + 'px';
+  }
+
+  function setDevice(d, remember){
+    device = d;
+    if (remember !== false && surface) store('dev:'+surface.id, d.id);
+    var btns = devBox.children;
+    for (var i=0;i<btns.length;i++)
+      btns[i].setAttribute('aria-pressed', btns[i].dataset.dev === d.id ? 'true' : 'false');
+    layout();
+  }
+
+  function renderTabs(){
+    /* Une seule surface : pas d'onglets, pas de séparateur — la barre ne doit
+       pas laisser croire qu'il y a quelque chose à choisir. */
+    if (H.surfaces.length < 2){ tabs.style.display='none'; sepS.style.display='none'; return; }
+    tabs.innerHTML = '';
+    H.surfaces.forEach(function(s){
+      var b = document.createElement('button');
+      b.className = 'tab'; b.textContent = s.label;
+      b.setAttribute('aria-current', s.id === surface.id ? 'true' : 'false');
+      b.onclick = function(){ if (s.id !== surface.id) go(s.dir ? s.dir+'/'+s.entry : s.entry); };
+      tabs.appendChild(b);
+    });
+  }
+
+  function renderDevices(){
+    devBox.innerHTML = '';
+    DEVICES.forEach(function(d){
+      var b = document.createElement('button');
+      b.className = 'dev'; b.textContent = d.label; b.dataset.dev = d.id;
+      b.setAttribute('aria-pressed','false');
+      b.onclick = function(){ setDevice(d, true); };
+      devBox.appendChild(b);
+    });
+  }
+
+  function renderPicker(){
+    picker.innerHTML = '';
+    surface.screens.forEach(function(sc){
+      var o = document.createElement('option');
+      o.value = sc.path; o.textContent = sc.label;
+      picker.appendChild(o);
+    });
+    picker.value = screenPath;
+    var i = index();
+    count.textContent = (i+1) + ' / ' + surface.screens.length;
+    document.getElementById('prev').disabled = i <= 0;
+    document.getElementById('next').disabled = i >= surface.screens.length - 1;
+  }
+
+  function index(){
+    for (var i=0;i<surface.screens.length;i++)
+      if (surface.screens[i].path === screenPath) return i;
+    return 0;
+  }
+
+  function go(path, skipLoad){
+    var s = surfaceOf(path);
+    if (!s) return;
+    var surfaceChanged = !surface || s.id !== surface.id;
+    surface = s; screenPath = path;
+    if (surfaceChanged){ renderTabs(); setDevice(initialDevice(s), false); }
+    renderPicker();
+    if (!skipLoad){
+      syncing = true;
+      frame.src = encodeURI(path);
+    }
+    try {
+      history.replaceState(null, '', '?screen=' + encodeURIComponent(path));
+    } catch(e){ /* file:// refuse replaceState — sans conséquence. */ }
+    document.title = (surface.screens[index()] || {}).label + ' — ' + H.title;
+  }
+
+  /* L'écran peut naviguer tout seul : les maquettes se lient entre elles. Sans
+     cette resynchronisation, la barre annoncerait encore l'écran précédent et
+     le lien copié ne serait plus celui qu'on regarde. */
+  function syncFromFrame(){
+    var href;
+    try { href = frame.contentWindow.location.href; } catch(e){ return; }
+    var here = decodeURIComponent(href.split('?')[0].split('#')[0]);
+    var best = '';
+    H.surfaces.forEach(function(s){
+      s.screens.forEach(function(sc){
+        var tail = '/' + sc.path;
+        if (here.length >= tail.length && here.slice(-tail.length) === tail
+            && sc.path.length > best.length) best = sc.path;
+      });
+    });
+    if (best && best !== screenPath) go(best, true);
+  }
+
+  frame.addEventListener('load', function(){
+    syncFromFrame();
+    syncing = false;
+    probe();
+    makeFluid();
+    setTimeout(probe, 400);
+    setTimeout(makeFluid, 400);
+    setTimeout(probe, 1400);
+    setTimeout(makeFluid, 1400);
+  });
+
+  picker.onchange = function(){ go(picker.value); };
+  document.getElementById('prev').onclick = function(){
+    var i = index(); if (i > 0) go(surface.screens[i-1].path);
+  };
+  document.getElementById('next').onclick = function(){
+    var i = index(); if (i < surface.screens.length-1) go(surface.screens[i+1].path);
+  };
+  document.getElementById('copy').onclick = function(){
+    var url = location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(
+        function(){ toast('Lien de cet écran copié'); },
+        function(){ toast(url); });
+    } else { toast(url); }
+  };
+  hideBarBtn.onclick = function(){ setBarHidden(true); };
+  showBarBtn.onclick = function(){ setBarHidden(false); };
+
+  document.addEventListener('keydown', function(e){
+    var t = e.target.tagName;
+    if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return;
+    if (e.key === 'ArrowLeft')  document.getElementById('prev').click();
+    if (e.key === 'ArrowRight') document.getElementById('next').click();
+    if (e.key === 'Escape' && !barEl.classList.contains('is-hidden')) setBarHidden(true);
+  });
+  window.addEventListener('resize', layout);
+
+  /* --- Démarrage --------------------------------------------------------- */
+  renderDevices();
+  var want = (location.search.match(/[?&]screen=([^&]*)/) || [])[1];
+  var wantS = (location.search.match(/[?&]s=([^&]*)/) || [])[1];
+  var start = '';
+  if (want){
+    want = decodeURIComponent(want);
+    if (surfaceOf(want)) start = want;
+  }
+  if (!start && wantS){
+    var s = byId(decodeURIComponent(wantS));
+    if (s) start = s.dir ? s.dir+'/'+s.entry : s.entry;
+  }
+  if (!start && H.surfaces.length){
+    var f = H.surfaces[0];
+    start = f.dir ? f.dir+'/'+f.entry : f.entry;
+  }
+  if (start) go(start);
+  setBarHidden(recall('barHidden') === '1');
+})();
+</script>
+
+</body>
+</html>

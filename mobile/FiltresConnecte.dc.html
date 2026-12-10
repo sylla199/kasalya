@@ -1,0 +1,101 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--white:#ffffff;--pattens-50:#eff9fb;--pattens-100:#ddf1f6;--pattens-200:#c6e6ef;--mist-100:#fafdfd;--mist-200:#edf4f6;--mist-300:#d9e6ea;--mist-400:#bfd3d9;--jelly-500:#007f9d;--jelly-600:#00718d;--jelly-700:#00627a;--dianne-900:#024251;--dianne-950:#012f3a;--sky-400:#78d8ef;--sky-500:#53ceea;--sky-700:#1798b6;--sky-800:#0b6f87;--tangerine-100:#ffefec;--tangerine-200:#ffddd4;--tangerine-400:#ffa791;--tangerine-500:#fd937b;--tangerine-600:#e0603f;--cruise-200:#bfefdb;--ink-400:#6a8b95;--ink-600:#476872;--ink-700:#345660;--success-100:#e6f8f0;--success-700:#1b7a55;--warning-100:#fbefd2;--warning-700:#8a5a00;--danger-100:#fbe4e1;--danger-600:#c24235;--danger-700:#b3382c;--status-delivered:#d3f3e5;--status-draft:#ddf1f6;--status-invoiced:#fbefd2;--status-cancelled:#fbe4e1;--status-confirmed:#c6e6ef;--status-paid:#bfefdb;--status-partial:#ffddd4;--status-unpaid:#f6cdc8;--status-sent:#eff9fb;--status-order:#edf4f6;--bg-page:#fafdfd;--bg-surface:#ffffff;--bg-muted:#edf4f6;--bg-hover:#eff9fb;--bg-selected:#ddf1f6;--border-default:#d9e6ea;--border-subtle:#edf4f6;--border-control:#6a8b95;--text-default:#024251;--text-muted:#476872;--text-muted-strong:#345660;--text-link:#00718d;--primary:#007f9d;--on-primary:#ffffff;--primary-hover:#024251;--secondary:#53ceea;--on-secondary:#024251;--accent:#fd937b;--on-accent:#024251;--accent-hover:#ffa791;--accent-soft:#ffefec;--accent-strong:#e0603f;--action:#007f9d;--on-action:#ffffff;--action-border:#024251;--selected:#007f9d;--on-selected:#ffffff;--success:#1b7a55;--success-soft:#e6f8f0;--warning:#8a5a00;--warning-soft:#fbefd2;--danger:#c24235;--danger-soft:#fbe4e1;--danger-text:#b3382c;--toggle-off:#78788029;--scrim:#012f3a66;--focus-ring:#024251;--shadow-raised:0 9px 20px 0 rgba(2, 66, 81, 0.08);--shadow-popup:0 -9px 20px 0 rgba(2, 66, 81, 0.08);--shadow-control:0 1px 4px 0 rgba(2, 66, 81, 0.08);--shadow-knob:0 3px 8px 0 rgba(2, 66, 81, 0.18), 0 3px 1px 0 rgba(2, 66, 81, 0.08);--shadow-overlay:0 24px 32px 4px rgba(2, 66, 81, 0.14);--space-2:2px;--space-3:3px;--space-5:5px;--space-8:8px;--space-10:10px;--space-12:12px;--space-13:13px;--space-15:15px;--space-20:20px;--space-25:25px;--space-30:30px;--radius-5:5px;--radius-10:10px;--radius-14:14px;--radius-15:15px;--radius-18:18px;--radius-20:20px;--radius-30:30px;--radius-full:9999px;--size-button:44px;--size-button-sm:40px;--size-field:54px;--size-chip:39px;--size-table-row:40px;--size-nav-item:45px;--size-avatar:44px;--size-icon:24px;--size-rail:116px;--size-sidebar:240px;--size-header:72px;--size-modal:484px;--size-tabbar:64px;--font-sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--font-display:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--text-display-60:700 60px/66px var(--font-display);--text-display-40:700 40px/48px var(--font-display);--text-display-32:700 32px/40px var(--font-display);--text-heading-28:600 28px/36px var(--font-display);--text-heading-22:600 22px/30px var(--font-display);--text-heading-20:600 20px/28px var(--font-display);--text-heading-18:600 18px/26px var(--font-display);--text-heading-16:600 16px/24px var(--font-display);--text-body-28:500 28px/38px var(--font-sans);--text-body-22:500 22px/30px var(--font-sans);--text-body-20:500 20px/28px var(--font-sans);--text-body-18:500 18px/26px var(--font-sans);--text-body-16:500 16px/24px var(--font-sans);--text-text-16-regular:400 16px/24px var(--font-sans);--text-text-14:500 14px/20px var(--font-sans);--text-text-14-regular:400 14px/20px var(--font-sans);--text-text-12:500 12px/16px var(--font-sans);--text-text-12-bold:700 12px/16px var(--font-sans);--text-text-11:500 11px/16px var(--font-sans);}}</style>
+<html lang="fr">
+<head>
+<script src="guard.js"></script>
+<meta charset="utf-8">
+<title>Filtres (connecté)</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/kasalya/tokens.css">
+<link rel="stylesheet" href="ds/kasalya/components/bundle.css">
+<link rel="stylesheet" href="kasalya-a11y.css">
+<script src="ds/kasalya/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+.ks-iconbtn.ks-iconbtn--round[aria-label="Fermer les filtres"]{background:rgba(2,66,81,.07);border-color:transparent;box-shadow:none}
+.ks-iconbtn.ks-iconbtn--round[aria-label="Fermer les filtres"]:hover{background:rgba(2,66,81,.14)}
+body{margin:0}
+.ks-btn.ks-btn--lg{height:var(--size-field)}
+.ks-btn.ks-btn--block{flex:none}
+</style>
+</helmet>
+<div style="position: relative; width: 430px; height: 932px; box-sizing: border-box; padding-top: 44px; display: flex; flex-direction: column; background: var(--bg-page); color: var(--text-default); font-family: var(--font-sans); overflow: hidden">
+  <div aria-hidden="true" style="position:absolute;top:0;left:0;width:430px;height:44px;box-sizing:border-box;padding:0 24px 0 30px;display:flex;align-items:center;justify-content:space-between;z-index:10;pointer-events:none;color:var(--text-default);font-family:var(--font-sans)"><span style="font-size:15px;font-weight:600">9:41</span><span style="display:flex;align-items:center;gap:6px"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1"></rect><rect x="10" y="3" width="3" height="9" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"></path><path d="M4 7a6 6 0 0 1 8 0"></path><circle cx="8" cy="10" r="1" fill="currentColor" stroke="none"></circle></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x="0.5" y="0.5" width="22" height="11" rx="3.5" stroke="currentColor" opacity="0.5"></rect><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"></rect><path d="M24 4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"></path></svg></span></div>
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 20px; height: 44px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a class="ks-iconbtn ks-iconbtn--round is-plain" href="ResultatsConnecte.dc.html" aria-label="Fermer les filtres"><x-import component-from-global-scope="KASALYA.Icon" name="cancel-01" size="24"></x-import></a>
+      <h1 class="heading-22" style="margin: 0; color: var(--text-default)">Filtres</h1>
+      <sc-if value="{{ hasFilters }}"><span role="img" aria-label="{{ countLabel }}" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 9999px; background: var(--dianne-900); color: var(--white); font-size: 12px; line-height: 16px; font-weight: 700">{{ count }}</span></sc-if>
+    </div>
+    <x-import component-from-global-scope="KASALYA.Button" variant="subtle" size="md" disabled="{{ noChange }}" on-click="{{ reset }}">Réinitialiser</x-import>
+  </div>
+  <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 10px 20px 20px 20px; display: flex; flex-direction: column; gap: 28px">
+    <section style="display: flex; flex-direction: column; gap: 15px">
+      <h2 class="heading-18" style="margin: 0">Prix par nuit</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <sc-for list="{{ prices }}" as="o" hint-placeholder-count="4">
+          <x-import component-from-global-scope="KASALYA.Chip" selected="{{ o.on }}" on-click="{{ o.pick }}">{{ o.label }}</x-import>
+        </sc-for>
+      </div>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 15px">
+      <h2 class="heading-18" style="margin: 0">Chambres</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <sc-for list="{{ rooms }}" as="o" hint-placeholder-count="4">
+          <x-import component-from-global-scope="KASALYA.Chip" selected="{{ o.on }}" on-click="{{ o.pick }}">{{ o.label }}</x-import>
+        </sc-for>
+      </div>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 15px">
+      <h2 class="heading-18" style="margin: 0">Équipements</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <sc-for list="{{ equip }}" as="o" hint-placeholder-count="6">
+          <x-import component-from-global-scope="KASALYA.Chip" selected="{{ o.on }}" on-click="{{ o.pick }}">{{ o.label }}</x-import>
+        </sc-for>
+      </div>
+    </section>
+    <section style="padding-top: 20px; border-top: 1px solid var(--border-default)">
+      <x-import component-from-global-scope="KASALYA.Toggle" checked="{{ validated }}" on-change="{{ toggleValidated }}" label="Logements validés par KASALYA uniquement">Logements validés par KASALYA uniquement</x-import>
+    </section>
+  </div>
+  <div style="margin-top: auto; padding: 15px 20px 25px 20px; background: var(--bg-surface); border-top: 1px solid var(--border-default); box-shadow: var(--shadow-popup)">
+    <x-import component-from-global-scope="KASALYA.Button" as="a" href="{{ applyHref }}" variant="accent" size="lg" block="{{yes}}">{{ applyLabel }}</x-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":430,"height":932}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const price = st.price || null;
+    const rooms = st.rooms || 'all';
+    const eq = st.eq || {};
+    const validated = st.validated === undefined ? true : st.validated;
+    const prices = ['Moins de 30 000 FCFA', '30 000 – 50 000 FCFA', '50 000 – 100 000 FCFA', 'Plus de 100 000 FCFA'].map((l) => ({ label: l, on: price === l, pick: () => this.setState({ price: price === l ? null : l }) }));
+    const rm = [['all', 'Toutes'], ['1', '1'], ['2', '2'], ['3', '3 et plus']].map(([k, l]) => ({ label: l, on: rooms === k, pick: () => this.setState({ rooms: k }) }));
+    const eqOn = Object.keys(eq).filter((k) => eq[k]);
+    const extra = (price ? 1 : 0) + (rooms !== 'all' ? 1 : 0) + eqOn.length;
+    const n = extra + (validated ? 0 : 1);
+    let applyHref = 'ResultatsConnecte.dc.html';
+    if (price === 'Moins de 30 000 FCFA') applyHref = 'ResultatsVideConnecte.dc.html';
+    else if (price === '30 000 – 50 000 FCFA') applyHref = 'ResultatsPrixConnecte.dc.html';
+    else if (eq['Climatisé']) applyHref = 'ResultatsClimConnecte.dc.html';
+    const equip = ['Wifi', 'Climatisé', 'Piscine', 'Parking', 'Cuisine équipée', 'Groupe électrogène', 'Gardien'].map((l) => ({ label: l, on: !!eq[l], pick: () => this.setState({ eq: Object.assign({}, eq, { [l]: !eq[l] }) }) }));
+    return {
+      yes: true, prices, rooms: rm, equip, validated,
+      count: n, hasFilters: n > 0, noChange: n === 0, applyHref,
+      countLabel: n + (n > 1 ? ' filtres appliqués' : ' filtre appliqué'),
+      applyLabel: n === 0 ? 'Afficher les logements' : 'Appliquer ' + n + (n > 1 ? ' filtres' : ' filtre'),
+      toggleValidated: (v) => this.setState({ validated: !!v }),
+      reset: () => this.setState({ price: null, rooms: 'all', eq: {}, validated: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

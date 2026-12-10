@@ -1,0 +1,164 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--white:#ffffff;--pattens-50:#eff9fb;--pattens-100:#ddf1f6;--pattens-200:#c6e6ef;--mist-100:#fafdfd;--mist-200:#edf4f6;--mist-300:#d9e6ea;--mist-400:#bfd3d9;--jelly-500:#007f9d;--jelly-600:#00718d;--jelly-700:#00627a;--dianne-900:#024251;--dianne-950:#012f3a;--sky-400:#78d8ef;--sky-500:#53ceea;--sky-700:#1798b6;--sky-800:#0b6f87;--tangerine-100:#ffefec;--tangerine-200:#ffddd4;--tangerine-400:#ffa791;--tangerine-500:#fd937b;--tangerine-600:#e0603f;--cruise-200:#bfefdb;--ink-400:#6a8b95;--ink-600:#476872;--ink-700:#345660;--success-100:#e6f8f0;--success-700:#1b7a55;--warning-100:#fbefd2;--warning-700:#8a5a00;--danger-100:#fbe4e1;--danger-600:#c24235;--danger-700:#b3382c;--status-delivered:#d3f3e5;--status-draft:#ddf1f6;--status-invoiced:#fbefd2;--status-cancelled:#fbe4e1;--status-confirmed:#c6e6ef;--status-paid:#bfefdb;--status-partial:#ffddd4;--status-unpaid:#f6cdc8;--status-sent:#eff9fb;--status-order:#edf4f6;--bg-page:#fafdfd;--bg-surface:#ffffff;--bg-muted:#edf4f6;--bg-hover:#eff9fb;--bg-selected:#ddf1f6;--border-default:#d9e6ea;--border-subtle:#edf4f6;--border-control:#6a8b95;--text-default:#024251;--text-muted:#476872;--text-muted-strong:#345660;--text-link:#00718d;--primary:#007f9d;--on-primary:#ffffff;--primary-hover:#024251;--secondary:#53ceea;--on-secondary:#024251;--accent:#fd937b;--on-accent:#024251;--accent-hover:#ffa791;--accent-soft:#ffefec;--accent-strong:#e0603f;--action:#007f9d;--on-action:#ffffff;--action-border:#024251;--selected:#007f9d;--on-selected:#ffffff;--success:#1b7a55;--success-soft:#e6f8f0;--warning:#8a5a00;--warning-soft:#fbefd2;--danger:#c24235;--danger-soft:#fbe4e1;--danger-text:#b3382c;--toggle-off:#78788029;--scrim:#012f3a66;--focus-ring:#024251;--shadow-raised:0 9px 20px 0 rgba(2, 66, 81, 0.08);--shadow-popup:0 -9px 20px 0 rgba(2, 66, 81, 0.08);--shadow-control:0 1px 4px 0 rgba(2, 66, 81, 0.08);--shadow-knob:0 3px 8px 0 rgba(2, 66, 81, 0.18), 0 3px 1px 0 rgba(2, 66, 81, 0.08);--shadow-overlay:0 24px 32px 4px rgba(2, 66, 81, 0.14);--space-2:2px;--space-3:3px;--space-5:5px;--space-8:8px;--space-10:10px;--space-12:12px;--space-13:13px;--space-15:15px;--space-20:20px;--space-25:25px;--space-30:30px;--radius-5:5px;--radius-10:10px;--radius-14:14px;--radius-15:15px;--radius-18:18px;--radius-20:20px;--radius-30:30px;--radius-full:9999px;--size-button:44px;--size-button-sm:40px;--size-field:54px;--size-chip:39px;--size-table-row:40px;--size-nav-item:45px;--size-avatar:44px;--size-icon:24px;--size-rail:116px;--size-sidebar:240px;--size-header:72px;--size-modal:484px;--size-tabbar:64px;--font-sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--font-display:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--text-display-60:700 60px/66px var(--font-display);--text-display-40:700 40px/48px var(--font-display);--text-display-32:700 32px/40px var(--font-display);--text-heading-28:600 28px/36px var(--font-display);--text-heading-22:600 22px/30px var(--font-display);--text-heading-20:600 20px/28px var(--font-display);--text-heading-18:600 18px/26px var(--font-display);--text-heading-16:600 16px/24px var(--font-display);--text-body-28:500 28px/38px var(--font-sans);--text-body-22:500 22px/30px var(--font-sans);--text-body-20:500 20px/28px var(--font-sans);--text-body-18:500 18px/26px var(--font-sans);--text-body-16:500 16px/24px var(--font-sans);--text-text-16-regular:400 16px/24px var(--font-sans);--text-text-14:500 14px/20px var(--font-sans);--text-text-14-regular:400 14px/20px var(--font-sans);--text-text-12:500 12px/16px var(--font-sans);--text-text-12-bold:700 12px/16px var(--font-sans);--text-text-11:500 11px/16px var(--font-sans);}}</style>
+<html lang="fr">
+<head>
+<script src="guard.js"></script>
+<meta charset="utf-8">
+<title>Accueil et recherche</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/kasalya/tokens.css">
+<link rel="stylesheet" href="ds/kasalya/components/bundle.css">
+<link rel="stylesheet" href="kasalya-a11y.css">
+<script src="ds/kasalya/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+.tap{display:inline-flex;align-items:center;min-height:44px}
+body{margin:0}
+.ks-prop__trust.ks-trust--photo{background:rgba(2,66,81,.62);color:var(--white);box-shadow:none;backdrop-filter:blur(8px)}
+a.row,a.sumbtn,a.locbtn,a.item{text-decoration:none;color:inherit}
+.ks-btn.ks-btn--lg{height:var(--size-field)}
+.ks-btn.ks-btn--block{flex:none}
+.chiprow{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chiprow::-webkit-scrollbar{display:none}
+.chiprow>*{flex:none;white-space:nowrap;text-decoration:none}
+.chiprow a,.chiprow a *,.ks-prop,.ks-prop *{text-decoration:none}
+.sumbtn{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;height:54px;padding:0 15px;border:0;border-radius:var(--radius-15);background:var(--bg-surface);color:var(--text-default);font-family:var(--font-sans);text-align:left;cursor:pointer}
+.sumbtn:focus-visible,.locbtn:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.ob-logo .ks-logo{color:var(--pattens-100)}
+.ob-logo .ks-logo__mark{background:var(--white);color:var(--dianne-900)}
+.snaprow{display:flex;gap:15px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-left:20px;-webkit-overflow-scrolling:touch}
+.snaprow::-webkit-scrollbar{display:none}
+.snaprow>*{flex:none;scroll-snap-align:start}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 20px}
+a.tile{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--text-default)}
+a.tile *{text-decoration:none}
+a.fcard{display:flex;flex-direction:column;gap:14px;width:150px;box-sizing:border-box;padding:15px;border-radius:var(--radius-20);background:var(--bg-surface);box-shadow:var(--shadow-control);text-decoration:none;color:var(--text-default)}
+a.fcard *{text-decoration:none}
+a.fcard .fico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:var(--pattens-50);color:var(--primary)}
+a.fcard .fsub{color:var(--text-muted-strong)}
+a.fcard.fall{background:var(--dianne-900);border-color:var(--dianne-900);color:var(--white)}
+a.fcard.fall .fico{background:rgba(255,255,255,.16);color:var(--white)}
+a.fcard.fall .fsub{color:var(--pattens-100)}
+a.fcard:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.tile img{display:block;width:100%;height:150px;object-fit:cover;border-radius:var(--radius-20)}
+.tile:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:var(--radius-20)}
+.locbtn{display:inline-flex;align-items:center;background:transparent;border:0;padding:0;font-family:var(--font-sans);font-size:12px;line-height:16px;font-weight:600;color:var(--pattens-200);text-decoration:underline;cursor:pointer;min-height:44px}
+</style>
+</helmet>
+<div style="position: relative; width: 430px; height: 932px; box-sizing: border-box; padding-top: 44px; display: flex; flex-direction: column; background: var(--bg-page); color: var(--text-default); font-family: var(--font-sans); overflow: hidden">
+  <div aria-hidden="true" style="position:absolute;top:0;left:0;width:430px;height:44px;box-sizing:border-box;padding:0 24px 0 30px;display:flex;align-items:center;justify-content:space-between;z-index:10;pointer-events:none;color:var(--text-default);font-family:var(--font-sans)"><span style="font-size:15px;font-weight:600">9:41</span><span style="display:flex;align-items:center;gap:6px"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1"></rect><rect x="10" y="3" width="3" height="9" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"></path><path d="M4 7a6 6 0 0 1 8 0"></path><circle cx="8" cy="10" r="1" fill="currentColor" stroke="none"></circle></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x="0.5" y="0.5" width="22" height="11" rx="3.5" stroke="currentColor" opacity="0.5"></rect><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"></rect><path d="M24 4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"></path></svg></span></div>
+  <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none">
+  <div style="position: relative; margin: 6px 12px 0 12px; box-sizing: border-box; padding: 0 8px; display: flex; flex-direction: column">
+    
+    
+    
+    <div style="position: relative; flex: none; display: flex; align-items: center; justify-content: space-between; height: 72px">
+    <span><x-import component-from-global-scope="KASALYA.Logo" variant="icon" height="44"></x-import></span>
+    <a class="ks-link text-14 tap" href="ConnexionCompte.dc.html" style="gap: 5px; background: var(--bg-muted); padding: 0 15px; border-radius: var(--radius-full); text-decoration: none"><x-import component-from-global-scope="KASALYA.Icon" name="user" size="16"></x-import>Se connecter</a>
+  </div>
+  </div><div style="position: relative; margin: 8px 20px 0 20px"><div style="position: relative; box-sizing: border-box; padding: 24px 16px 16px 16px; display: flex; flex-direction: column; gap: 12px; background: var(--bg-surface); border-radius: var(--radius-30); box-shadow: var(--shadow-raised)">
+    
+    
+    
+    <h1 class="display-32" style="margin: 0; color: var(--text-default)">Autour de vous, à Cocody</h1>
+    <div style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--text-muted-strong)">
+      <span class="text-12" style="display: flex; align-items: center; gap: 5px"><x-import component-from-global-scope="KASALYA.Icon" name="location-10" size="16"></x-import>Position actuelle · Abidjan</span>
+      <a class="locbtn" href="Destination.dc.html" style="color: var(--text-link); gap: 5px; background: var(--bg-muted); padding: 0 15px; border-radius: var(--radius-full); text-decoration: none"><x-import component-from-global-scope="KASALYA.Icon" name="location-10" size="16"></x-import>Changer</a>
+    </div>
+    
+  <div style="position: relative; margin-top: 6px">
+    <a class="sumbtn" href="Destination.dc.html" style="background: var(--bg-surface); border: 1px solid var(--border-control)">
+      <x-import component-from-global-scope="KASALYA.Icon" name="search-01" size="20"></x-import>
+      <span style="flex: 1; display: flex; flex-direction: column; min-width: 0">
+        <span class="text-14">Rechercher un logement</span>
+        
+      </span>
+      <x-import component-from-global-scope="KASALYA.Icon" name="arrow-right-01" size="20"></x-import>
+    </a>
+  </div>
+  </div>
+  </div>
+  <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 28px 20px 12px 20px">
+    <h2 class="heading-20" style="margin: 0">Logements près de vous</h2>
+    <x-import component-from-global-scope="KASALYA.TextLink" class-name="tap" href="Resultats.dc.html">Voir tout</x-import>
+  </div>
+  <div class="snaprow" style="padding: 0 20px">
+    <div style="flex: none; width: 285px">
+      <x-import component-from-global-scope="KASALYA.PropertyCard" href="Fiche.dc.html" image="./assets/b84ba21aaa510e05cd2a7d517cf4aa32.jpg" image-alt="Salon du studio" title="Studio meublé moderne, proche du Plateau" location="Cocody · à 1,2 km" price="35000" validated="{{yes}}" facts="{{ facts1 }}" favorite="{{no}}" on-favorite="{{noop}}"></x-import>
+    </div>
+    <div style="flex: none; width: 285px">
+      <x-import component-from-global-scope="KASALYA.PropertyCard" href="Fiche.dc.html" image="./assets/0311354fd55e5c13c535b1fabf5a9eda.jpg" image-alt="Salon du duplex avec escalier" title="Duplex lumineux avec escalier" location="Cocody · à 2,1 km" price="65000" validated="{{yes}}" facts="{{ fN1 }}" favorite="{{no}}" on-favorite="{{noop}}"></x-import>
+    </div>
+    <div style="flex: none; width: 285px">
+      <x-import component-from-global-scope="KASALYA.PropertyCard" href="Fiche.dc.html" image="./assets/81233ca5aea6e9d8aede68a880a656ea.jpg" image-alt="Villa avec piscine" title="Villa 3 chambres avec piscine" location="Riviera · à 3 km" price="120000" price-label="dès" validated="{{yes}}" facts="{{ facts3 }}" favorite="{{yes}}" on-favorite="{{noop}}"></x-import>
+    </div>
+    <div style="flex: none; width: 285px">
+      <x-import component-from-global-scope="KASALYA.PropertyCard" href="Fiche.dc.html" image="./assets/9ae3f33fec3405e13a200d8a609b0f07.jpg" image-alt="Salon de la suite avec canapé" title="Suite élégante en résidence" location="Angré · à 2,8 km" price="52000" validated="{{yes}}" facts="{{ fN6 }}" favorite="{{no}}" on-favorite="{{noop}}"></x-import>
+    </div>
+</div>
+  <h2 class="heading-20" style="margin: 0; padding: 28px 20px 12px 20px">Filtres rapides</h2>
+  <div class="snaprow" style="padding: 0 20px">
+    <a class="fcard" href="ResultatsClim.dc.html"><span class="fico" aria-hidden="true"><x-import component-from-global-scope="KASALYA.Icon" name="smart-ac" size="22"></x-import></span><span style="display: flex; flex-direction: column; gap: 3px"><span class="text-14">Climatisé</span><span class="text-12 fsub">7 logements</span></span></a>
+    <a class="fcard" href="ResultatsPrix.dc.html"><span class="fico" aria-hidden="true"><x-import component-from-global-scope="KASALYA.Icon" name="sale-tag-02" size="22"></x-import></span><span style="display: flex; flex-direction: column; gap: 3px"><span class="text-14">Moins de 50 000 FCFA</span><span class="text-12 fsub">4 logements</span></span></a>
+    <a class="fcard fall" href="Filtres.dc.html"><span class="fico" aria-hidden="true"><x-import component-from-global-scope="KASALYA.Icon" name="menu-02" size="22"></x-import></span><span style="display: flex; flex-direction: column; gap: 3px"><span class="text-14">Tous les filtres</span><span class="text-12 fsub">Prix, chambres, équipements</span></span></a>
+  </div>
+  <h2 class="heading-20" style="margin: 0; padding: 28px 20px 12px 20px">Par type de logement</h2>
+  <div class="tiles">
+    <a class="tile" href="Resultats.dc.html"><img src="./assets/9f7bc8d72507a6366f46870a4921a169.jpg" alt=""><span class="text-14">Studios</span></a>
+    <a class="tile" href="ResultatsClim.dc.html"><img src="./assets/f9da9124ab382c6d51bcedc997853685.jpg" alt=""><span class="text-14">Appartements</span></a>
+    <a class="tile" href="Resultats.dc.html"><img src="./assets/e179b95df9ebc5f1e5316ce501159cba.jpg" alt=""><span class="text-14">Villas</span></a>
+  </div>
+  <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 28px 20px 12px 20px">
+    <h2 class="heading-20" style="margin: 0">Disponibles ce week-end</h2>
+    <x-import component-from-global-scope="KASALYA.TextLink" class-name="tap" href="Resultats.dc.html">Voir tout</x-import>
+  </div>
+  <div class="snaprow" style="padding: 0 20px">
+    <div style="flex: none; width: 285px">
+      <x-import component-from-global-scope="KASALYA.PropertyCard" href="Fiche.dc.html" image="./assets/24557bfbb90df5ad1b0bc6487063bcae.jpg" image-alt="Salon cuir de l’appartement vintage" title="Appartement vintage, cuir et bois" location="Plateau · à 3,4 km" price="55000" validated="{{yes}}" facts="{{ fN4 }}" favorite="{{no}}" on-favorite="{{noop}}"></x-import>
+    </div>
+    <div style="flex: none; width: 285px">
+      <x-import component-from-global-scope="KASALYA.PropertyCard" href="Fiche.dc.html" image="./assets/f5171dede39a68f714c48900f136aeeb.jpg" image-alt="Salon rose de l’appartement" title="Appartement design rose et or" location="Riviera · à 5 km" price="48000" validated="{{yes}}" facts="{{ fN5 }}" favorite="{{yes}}" on-favorite="{{noop}}"></x-import>
+    </div>
+    <div style="flex: none; width: 285px">
+      <x-import component-from-global-scope="KASALYA.PropertyCard" href="Fiche.dc.html" image="./assets/ed2549fb3dd2184a29e677a12b1fc383.jpg" image-alt="Salon de la maison en briques" title="Maison de caractère en briques" location="Cocody · à 6 km" price="95000" validated="{{yes}}" facts="{{ fN7 }}" favorite="{{no}}" on-favorite="{{noop}}"></x-import>
+    </div>
+</div>
+  <div style="height: 24px"></div>
+  </div>
+  <div style="margin-top: auto">
+    <div style="position: relative"><x-import component-from-global-scope="KASALYA.TabBar" items="{{ tabs }}" value="explorer"></x-import><div style="position: absolute; inset: 0; display: flex"><a href="Main.dc.html" aria-label="Explorer" style="flex: 1"></a><a href="FavorisVisiteur.dc.html" aria-label="Favoris" style="flex: 1"></a><a href="SejoursVisiteur.dc.html" aria-label="Séjours" style="flex: 1"></a><a href="ProfilVisiteur.dc.html" aria-label="Profil" style="flex: 1"></a></div></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":430,"height":932}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      fN1: ['3 chambres', '6 voyageurs', 'Climatisé'],
+      fN4: ['2 chambres', '4 voyageurs', 'Climatisé'],
+      fN5: ['1 chambre', '2 voyageurs', 'Climatisé'],
+      fN6: ['1 chambre', '2 voyageurs', 'Climatisé'],
+      fN7: ['3 chambres', '6 voyageurs', 'Climatisé'],
+      yes: true,
+      no: false,
+      noop: () => {},
+      facts1: ['1 chambre', '2 voyageurs', 'Climatisé'],
+      facts2: ['2 chambres', '4 voyageurs'],
+      facts3: ['3 chambres', '6 voyageurs'],
+      tabs: [
+        { value: 'explorer', label: 'Explorer', icon: 'search-01' },
+        { value: 'favoris', label: 'Favoris', icon: 'favourite' },
+        { value: 'sejours', label: 'Séjours', icon: 'calendar-01' },
+        { value: 'profil', label: 'Profil', icon: 'user' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

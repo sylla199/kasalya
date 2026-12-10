@@ -1,0 +1,196 @@
+{
+  "artboards": [
+    {
+      "file": "Connexion.dc.html",
+      "x": 0,
+      "y": 200,
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Connexion administrateur",
+      "is_interactive": true
+    },
+    {
+      "file": "Dashboard.dc.html",
+      "x": 1520,
+      "y": 200,
+      "w": 1440,
+      "h": 1400,
+      "title": "02 · Tableau de bord",
+      "is_interactive": true
+    },
+    {
+      "file": "Utilisateurs.dc.html",
+      "x": 3040,
+      "y": 200,
+      "w": 1440,
+      "h": 1000,
+      "title": "03 · Utilisateurs",
+      "is_interactive": true
+    },
+    {
+      "file": "UtilisateurDetail.dc.html",
+      "x": 0,
+      "y": 1720,
+      "w": 1440,
+      "h": 800,
+      "title": "04 · Détail utilisateur (suspendre, réactiver)",
+      "is_interactive": true
+    },
+    {
+      "file": "Proprietaires.dc.html",
+      "x": 1520,
+      "y": 1720,
+      "w": 1440,
+      "h": 800,
+      "title": "05 · Propriétaires",
+      "is_interactive": true
+    },
+    {
+      "file": "ProprietaireDetail.dc.html",
+      "x": 3040,
+      "y": 1720,
+      "w": 1440,
+      "h": 1180,
+      "title": "06 · Détail propriétaire (pièces, vérification, offre Premium)",
+      "is_interactive": true
+    },
+    {
+      "file": "Annonces.dc.html",
+      "x": 0,
+      "y": 3020,
+      "w": 1440,
+      "h": 960,
+      "title": "07 · Annonces",
+      "is_interactive": true
+    },
+    {
+      "file": "AnnonceValidation.dc.html",
+      "x": 1520,
+      "y": 3020,
+      "w": 1440,
+      "h": 1000,
+      "title": "08 · Validation d’une annonce",
+      "is_interactive": true
+    },
+    {
+      "file": "AnnonceSuspension.dc.html",
+      "x": 3040,
+      "y": 3020,
+      "w": 1440,
+      "h": 1000,
+      "title": "09 · Annonce publiée (suspendre, effet sur les réservations)",
+      "is_interactive": true
+    },
+    {
+      "file": "Reservations.dc.html",
+      "x": 0,
+      "y": 4140,
+      "w": 1440,
+      "h": 900,
+      "title": "10 · Réservations (demandes, statuts)",
+      "is_interactive": true
+    },
+    {
+      "file": "Paiements.dc.html",
+      "x": 1520,
+      "y": 4140,
+      "w": 1440,
+      "h": 960,
+      "title": "11 · Paiements (commission, remboursement)",
+      "is_interactive": true
+    },
+    {
+      "file": "Remboursement.dc.html",
+      "x": 3040,
+      "y": 4140,
+      "w": 1440,
+      "h": 900,
+      "title": "12 · Rembourser un paiement",
+      "is_interactive": true
+    },
+    {
+      "file": "Versements.dc.html",
+      "x": 0,
+      "y": 5220,
+      "w": 1440,
+      "h": 900,
+      "title": "13 · Versements aux propriétaires",
+      "is_interactive": true
+    },
+    {
+      "file": "Abonnements.dc.html",
+      "x": 1520,
+      "y": 5220,
+      "w": 1440,
+      "h": 900,
+      "title": "14 · Abonnements (Premium, vérification du paiement)",
+      "is_interactive": true
+    },
+    {
+      "file": "Equipe.dc.html",
+      "x": 3040,
+      "y": 5220,
+      "w": 1440,
+      "h": 800,
+      "title": "15 · Équipe d’administration",
+      "is_interactive": true
+    },
+    {
+      "file": "Roles.dc.html",
+      "x": 0,
+      "y": 6240,
+      "w": 1440,
+      "h": 1200,
+      "title": "16 · Rôles et droits",
+      "is_interactive": true
+    },
+    {
+      "file": "MotDePasseOublie.dc.html",
+      "x": 1520,
+      "y": 6240,
+      "w": 1440,
+      "h": 900,
+      "title": "17 · Mot de passe oublié",
+      "is_interactive": true
+    },
+    {
+      "file": "ProprietaireAjout.dc.html",
+      "x": 3040,
+      "y": 6240,
+      "w": 1440,
+      "h": 1180,
+      "title": "18 · Ajouter un propriétaire et son paiement Premium",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "t1",
+      "x": 0,
+      "y": 40,
+      "w": 240,
+      "maxW": 1400,
+      "text": "KASALYA, back-office administrateur",
+      "kind": "title1"
+    },
+    {
+      "id": "n1",
+      "x": 4560,
+      "y": 200,
+      "w": 420,
+      "text": "Périmètre MVP (plan de travail) : connexion, tableau de bord basique, utilisateurs, propriétaires et pièces de vérification, annonces à valider (accepter, refuser, demander une modification, suspendre), réservations, paiements, versements, abonnements (Classique gratuit et Premium, activation après vérification du paiement), équipe et rôles. Avis et messagerie : V2.",
+      "fill": "blue"
+    },
+    {
+      "id": "n2",
+      "x": 4560,
+      "y": 780,
+      "w": 420,
+      "text": "Règles PROPOSÉES en attendant les données de KASALYA, à valider avec Touré Ben Daouda : réservation sur demande (propriétaire 12 h pour répondre, voyageur 30 min pour payer après acceptation) ; offre Classique gratuite (3 annonces actives) et Premium facultative 10 000 FCFA pour 30 jours, renouvelable automatiquement ou à la main, activée par KASALYA après vérification du paiement, rappel 7 jours avant, retour à Classique à l’expiration ; commission sur le prix de l’hébergement, Classique 12 % (1-2 nuits), 10 % (3-7), 8 % (8 et plus), Premium 10 %, 8 %, 6 % ; versement par Mobile Money 5 jours ouvrés après la fin du séjour, manuel au MVP ; réservations confirmées maintenues en cas de suspension (annulation possible) ; remboursement manuel : 100 % à 72 h ou plus, 50 % de 24 h à moins de 72 h, 0 % en dessous, 100 % si annulation propriétaire (exceptionnelle, avec motif et justificatifs) ; pièces : identité et justificatif du logement ; 4 rôles (super administrateur, modération, support et vérification, finance). Reste à confirmer : délai de vérification d’une annonce. Signalement d’annonce : pas de bouton dans l’application voyageur au MVP, les signalements arrivent par le support WhatsApp. Équipe et Rôles : hors périmètre des documents, à valider par écrit.",
+      "fill": "orange"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

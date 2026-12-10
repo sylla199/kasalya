@@ -1,0 +1,265 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--white:#ffffff;--pattens-50:#eff9fb;--pattens-100:#ddf1f6;--pattens-200:#c6e6ef;--mist-100:#fafdfd;--mist-200:#edf4f6;--mist-300:#d9e6ea;--mist-400:#bfd3d9;--jelly-500:#007f9d;--jelly-600:#00718d;--jelly-700:#00627a;--dianne-900:#024251;--dianne-950:#012f3a;--sky-400:#78d8ef;--sky-500:#53ceea;--sky-700:#1798b6;--sky-800:#0b6f87;--tangerine-100:#ffefec;--tangerine-200:#ffddd4;--tangerine-400:#ffa791;--tangerine-500:#fd937b;--tangerine-600:#e0603f;--cruise-200:#bfefdb;--ink-400:#6a8b95;--ink-600:#476872;--ink-700:#345660;--success-100:#e6f8f0;--success-700:#1b7a55;--warning-100:#fbefd2;--warning-700:#8a5a00;--danger-100:#fbe4e1;--danger-600:#c24235;--danger-700:#b3382c;--status-delivered:#d3f3e5;--status-draft:#ddf1f6;--status-invoiced:#fbefd2;--status-cancelled:#fbe4e1;--status-confirmed:#c6e6ef;--status-paid:#bfefdb;--status-partial:#ffddd4;--status-unpaid:#f6cdc8;--status-sent:#eff9fb;--status-order:#edf4f6;--bg-page:#fafdfd;--bg-surface:#ffffff;--bg-muted:#edf4f6;--bg-hover:#eff9fb;--bg-selected:#ddf1f6;--border-default:#d9e6ea;--border-subtle:#edf4f6;--border-control:#6a8b95;--text-default:#024251;--text-muted:#476872;--text-muted-strong:#345660;--text-link:#00718d;--primary:#007f9d;--on-primary:#ffffff;--primary-hover:#024251;--secondary:#53ceea;--on-secondary:#024251;--accent:#fd937b;--on-accent:#024251;--accent-hover:#ffa791;--accent-soft:#ffefec;--accent-strong:#e0603f;--action:#007f9d;--on-action:#ffffff;--action-border:#024251;--selected:#007f9d;--on-selected:#ffffff;--success:#1b7a55;--success-soft:#e6f8f0;--warning:#8a5a00;--warning-soft:#fbefd2;--danger:#c24235;--danger-soft:#fbe4e1;--danger-text:#b3382c;--toggle-off:#78788029;--scrim:#012f3a66;--focus-ring:#024251;--shadow-raised:0 9px 20px 0 rgba(2, 66, 81, 0.08);--shadow-popup:0 -9px 20px 0 rgba(2, 66, 81, 0.08);--shadow-control:0 1px 4px 0 rgba(2, 66, 81, 0.08);--shadow-knob:0 3px 8px 0 rgba(2, 66, 81, 0.18), 0 3px 1px 0 rgba(2, 66, 81, 0.08);--shadow-overlay:0 24px 32px 4px rgba(2, 66, 81, 0.14);--space-2:2px;--space-3:3px;--space-5:5px;--space-8:8px;--space-10:10px;--space-12:12px;--space-13:13px;--space-15:15px;--space-20:20px;--space-25:25px;--space-30:30px;--radius-5:5px;--radius-10:10px;--radius-14:14px;--radius-15:15px;--radius-18:18px;--radius-20:20px;--radius-30:30px;--radius-full:9999px;--size-button:44px;--size-button-sm:40px;--size-field:54px;--size-chip:39px;--size-table-row:40px;--size-nav-item:45px;--size-avatar:44px;--size-icon:24px;--size-rail:116px;--size-sidebar:240px;--size-header:72px;--size-modal:484px;--size-tabbar:64px;--font-sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--font-display:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--text-display-60:700 60px/66px var(--font-display);--text-display-40:700 40px/48px var(--font-display);--text-display-32:700 32px/40px var(--font-display);--text-heading-28:600 28px/36px var(--font-display);--text-heading-22:600 22px/30px var(--font-display);--text-heading-20:600 20px/28px var(--font-display);--text-heading-18:600 18px/26px var(--font-display);--text-heading-16:600 16px/24px var(--font-display);--text-body-28:500 28px/38px var(--font-sans);--text-body-22:500 22px/30px var(--font-sans);--text-body-20:500 20px/28px var(--font-sans);--text-body-18:500 18px/26px var(--font-sans);--text-body-16:500 16px/24px var(--font-sans);--text-text-16-regular:400 16px/24px var(--font-sans);--text-text-14:500 14px/20px var(--font-sans);--text-text-14-regular:400 14px/20px var(--font-sans);--text-text-12:500 12px/16px var(--font-sans);--text-text-12-bold:700 12px/16px var(--font-sans);--text-text-11:500 11px/16px var(--font-sans);}}</style>
+<html lang="fr">
+<head>
+<script src="guard.js"></script>
+<meta charset="utf-8">
+<title>Calendrier</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/kasalya/tokens.css">
+<link rel="stylesheet" href="ds/kasalya/components/bundle.css">
+<link rel="stylesheet" href="kasalya-a11y.css">
+<script src="ds/kasalya/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.ks-btn.ks-btn--block{flex:none}
+a{color:inherit}
+.navlink{text-decoration:none;box-sizing:border-box}
+.navlink:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.rowlink{color:var(--text-default);text-decoration:none}
+.rowlink:hover{text-decoration:underline}
+.ks-sbtoggle-in{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.ks-sbtoggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;order:1;margin:0 0 0 10px;border-radius:var(--radius-15);cursor:pointer;color:var(--text-default);flex:none}
+.ks-sbtoggle:hover{background:var(--bg-hover)}
+.ks-appheader > .ks-sbtoggle{order:0}
+.ks-appheader > :nth-child(3){order:-1}
+.ks-sbtoggle-in:focus-visible + .ks-sbtoggle{outline:2px solid var(--focus-ring);outline-offset:2px}
+.ks-sidebar{transition:width .2s ease}
+body:has(.ks-sbtoggle-in:checked) .ks-sidebar{width:85px!important;padding:20px!important}
+.ks-sidebar__list{gap:5px}
+body:has(.ks-sbtoggle-in:checked) .ks-sidebar > div, body:has(.ks-sbtoggle-in:checked) .ks-sidebar__list{align-items:center}
+body:has(.ks-sbtoggle-in:checked) .ks-navitem{width:45px;padding:0!important;justify-content:center}
+body:has(.ks-sbtoggle-in:checked) .ks-navitem > :not(:first-child){display:none}
+.ks-cal__day.is-reserved{background:var(--pattens-100);color:var(--sky-800)}
+.ks-btn--outline:disabled,.ks-btn--outline[disabled]{opacity:.5;border-style:dashed}
+.ks-cal__day.is-reserved .ks-cal__num{text-decoration:none}
+.ks-cal__day.is-blocked{background:repeating-linear-gradient(135deg,var(--mist-300),var(--mist-300) 4px,var(--bg-page) 4px,var(--bg-page) 8px);color:var(--text-muted-strong)}
+
+/* ===== Mise en page type back-office (menu pleine hauteur + barre du haut), habillage propriétaire ===== */
+.ow-root{display:grid!important;grid-template-columns:264px minmax(0,1fr);grid-template-rows:72px minmax(0,1fr)}
+.ow-body{display:contents}
+.ow-top{grid-column:2;grid-row:1;box-sizing:border-box;padding:0 30px 0 14px;gap:16px}
+.ow-top > :nth-child(3){order:0}
+.ow-top .ks-sbtoggle{order:0;margin:0}
+.ow-side{grid-column:1;grid-row:1 / span 2;width:auto!important;margin:0!important;padding:22px 14px 24px 20px!important;box-sizing:border-box;border:0;border-radius:0}
+.ow-root main{grid-column:2;grid-row:2;min-height:0}
+.ow-brand{display:flex;align-items:center;padding:2px 12px 18px;margin-bottom:6px;border-bottom:1px solid var(--border-default)}
+.ow-crumb{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap;font:500 14px/20px var(--font-sans);color:var(--text-muted-strong)}
+.ow-crumb a{color:inherit;text-decoration:none}
+.ow-crumb a:hover{text-decoration:underline}
+.ow-crumb i{font-style:normal;color:var(--text-muted)}
+.ow-crumb [aria-current]{color:var(--text-default);font-weight:600;overflow:hidden;text-overflow:ellipsis}
+body:has(.ks-sbtoggle-in:checked) .ow-root{grid-template-columns:85px minmax(0,1fr)}
+body:has(.ks-sbtoggle-in:checked) .ow-side{padding:22px 20px 24px!important}
+body:has(.ks-sbtoggle-in:checked) .ow-brand .ks-logo__word{display:none}
+body:has(.ks-sbtoggle-in:checked) .ow-brand{justify-content:center;padding-left:0;padding-right:0}
+
+/* ===== Actions en icônes avec infobulle ===== */
+.ks-tip{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:var(--radius-full);color:var(--primary);text-decoration:none}
+.ks-tip:hover,.ks-tip:focus-visible{background:var(--bg-hover)}
+.ks-tip:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.ks-tip::after{content:attr(data-tip);position:absolute;right:0;bottom:calc(100% + 2px);white-space:nowrap;background:var(--primary);color:var(--on-primary);font:500 12px/16px var(--font-sans);padding:6px 10px;border-radius:var(--radius-10);opacity:0;pointer-events:none;transition:opacity .12s;z-index:5}
+.ks-tip--c::after{right:auto;left:50%;transform:translateX(-50%)}
+.ks-tip:hover::after,.ks-tip:focus-visible::after{opacity:1}
+button.ks-tip{border:0;background:transparent;cursor:pointer;padding:0;font:inherit}
+.ks-tip--line{border:1px solid var(--border-control);background:var(--bg-surface)}
+button.ks-tip--line{border:1px solid var(--border-control);background:var(--bg-surface)}
+.ks-tip--fill{background:var(--primary);color:var(--on-primary)}
+.ks-tip--fill:hover,.ks-tip--fill:focus-visible{background:var(--primary);opacity:.88}
+</style>
+</helmet>
+<div class="ow-root" style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg-page); color: var(--text-default); font-family: var(--font-sans); overflow: hidden">
+  <header class="ks-appheader ow-top"><input type="checkbox" id="ks-sb" class="ks-sbtoggle-in" aria-label="Réduire ou agrandir le menu"><label for="ks-sb" class="ks-sbtoggle" title="Réduire ou agrandir le menu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M9 4v16"></path></svg></label><nav class="ow-crumb" aria-label="Fil d’Ariane"><span aria-current="page">Calendrier</span></nav><div class="ks-appheader__spacer"></div><a class="ks-iconbtn ks-iconbtn--rail is-plain" href="Notifications.dc.html" aria-label="Notifications" style="position: relative"><x-import component-from-global-scope="KASALYA.Icon" name="notification-03" size="24"></x-import><span class="ks-dot" aria-hidden="true"></span></a><a href="Profil.dc.html" aria-label="Mon profil" style="display: inline-flex"><x-import component-from-global-scope="KASALYA.Avatar" name="Mariam Coulibaly"></x-import></a></header>
+  <div class="ow-body">
+    <aside class="ks-sidebar ow-side" style="flex: none; box-sizing: border-box; border: 0; margin: 0 0 30px 0; padding: 20px 10px 20px 30px; justify-content: space-between">
+  <div style="display: flex; flex-direction: column; gap: 15px">
+    
+    <div class="ow-brand"><x-import component-from-global-scope="KASALYA.Logo" variant="icon" height="44"></x-import></div><nav class="ks-sidebar__list" aria-label="Navigation principale">
+<a class="ks-navitem text-14 navlink" href="Dashboard.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 21h18"></path><rect x="5" y="12" width="3.5" height="6" rx="1"></rect><rect x="10.25" y="7" width="3.5" height="11" rx="1"></rect><rect x="15.5" y="3" width="3.5" height="15" rx="1"></rect></svg><span class="ks-navitem__label">Tableau de bord</span></a>
+<a class="ks-navitem text-14 navlink" href="Logements.dc.html"><x-import component-from-global-scope="KASALYA.Icon" name="home-03" size="20"></x-import><span class="ks-navitem__label">Mes logements</span></a>
+<a class="ks-navitem text-14 navlink is-active" href="Calendrier.dc.html" aria-current="page"><x-import component-from-global-scope="KASALYA.Icon" name="calendar-01" size="20"></x-import><span class="ks-navitem__label">Calendrier</span></a>
+<a class="ks-navitem text-14 navlink" href="Reservations.dc.html"><x-import component-from-global-scope="KASALYA.Icon" name="door-01" size="20"></x-import><span class="ks-navitem__label">Réservations</span><x-import component-from-global-scope="KASALYA.CountBadge" count="1"></x-import></a>
+<a class="ks-navitem text-14 navlink" href="Paiements.dc.html"><x-import component-from-global-scope="KASALYA.Icon" name="wallet-01" size="20"></x-import><span class="ks-navitem__label">Paiements</span></a>
+<a class="ks-navitem text-14 navlink" href="Abonnement.dc.html"><x-import component-from-global-scope="KASALYA.Icon" name="credit-card" size="20"></x-import><span class="ks-navitem__label">Abonnement</span></a>
+<a class="ks-navitem text-14 navlink" href="Profil.dc.html"><x-import component-from-global-scope="KASALYA.Icon" name="user" size="20"></x-import><span class="ks-navitem__label">Mon profil</span></a>
+    </nav>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 5px">
+    <a class="ks-navitem text-14 navlink" href="https://wa.me/2250700000000" target="_blank" rel="noopener"><x-import component-from-global-scope="KASALYA.Icon" name="message-01" size="20"></x-import><span class="ks-navitem__label">Aide sur WhatsApp</span></a>
+    <a class="ks-navitem text-14 navlink" href="Connexion.dc.html"><x-import component-from-global-scope="KASALYA.Icon" name="shut-down" size="20"></x-import><span class="ks-navitem__label">Se déconnecter</span></a>
+  </div>
+</aside>
+    <main style="flex: 1; min-width: 0; margin: 0 30px 30px 0; box-sizing: border-box; background: var(--bg-surface); border-radius: var(--radius-30); padding: 30px; display: flex; flex-direction: column; gap: 20px; overflow: hidden">
+<header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px">
+  <div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+    
+    <h1 class="heading-28" style="margin: 0">Calendrier</h1>
+    <p class="body-16" style="margin: 0; color: var(--text-muted-strong)">Bloquez des dates pour un séjour personnel ou des travaux, ou réservez-les pour un voyageur. Les demandes des voyageurs se traitent dans Réservations.</p>
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px"></div>
+</header>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+  <sc-for list="{{ props }}" as="p" hint-placeholder-count="3">
+    <x-import component-from-global-scope="KASALYA.Chip" selected="{{ p.on }}" on-click="{{ p.pick }}">{{ p.label }}</x-import>
+  </sc-for>
+</div>
+<div style="display: flex; gap: 40px; align-items: flex-start; flex: 1; min-height: 0">
+  <div class="ks-cal" style="flex: none; width: 560px; max-width: 560px">
+    <div class="ks-cal__head">
+      <x-import component-from-global-scope="KASALYA.IconButton" icon="arrow-left-01" label="Mois précédent" shape="round" disabled="{{ noPrev }}" on-click="{{ prevMonth }}"></x-import>
+      <h3 class="ks-cal__title heading-18" aria-live="polite">{{ monthTitle }}</h3>
+      <x-import component-from-global-scope="KASALYA.IconButton" icon="arrow-right-01" label="Mois suivant" shape="round" on-click="{{ nextMonth }}"></x-import>
+    </div>
+    <div class="ks-cal__week text-12-bold" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+    <div class="ks-cal__grid" role="group" aria-label="{{ monthTitle }}">
+      <sc-for list="{{ cells }}" as="c" hint-placeholder-count="31">
+        <sc-if value="{{ c.blank }}" hint-placeholder-val="{{ false }}"><span class="ks-cal__blank" aria-hidden="true"></span></sc-if>
+        <sc-if value="{{ c.day }}" hint-placeholder-val="{{ true }}"><button type="button" class="{{ c.cls }}" disabled="{{ c.disabled }}" aria-label="{{ c.aria }}" onClick="{{ c.pick }}"><span class="ks-cal__num text-14">{{ c.n }}</span></button></sc-if>
+      </sc-for>
+    </div>
+    <ul class="ks-cal__legend text-12">
+      <li><span class="ks-cal__key">12</span>Libre</li>
+      <li><span class="ks-cal__key is-selected">12</span>Sélection</li>
+      <li><span class="ks-cal__key" style="background: var(--pattens-100); color: var(--sky-800); border-color: var(--pattens-200)">12</span>Réservé par un voyageur</li>
+      <li><span class="ks-cal__key" style="background: repeating-linear-gradient(135deg, var(--mist-300), var(--mist-300) 3px, var(--bg-page) 3px, var(--bg-page) 6px); color: var(--text-muted-strong)">12</span>Bloqué par vous</li>
+    </ul>
+  </div>
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+    <section class="ks-card ks-card--page" style="display: flex; flex-direction: column; gap: 15px; padding: 20px">
+      <h2 class="heading-18" style="margin: 0">Bloquer ou réserver des dates</h2>
+      <sc-if value="{{ hasRange }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 5px">
+          <p class="text-14" style="margin: 0">Nuits bloquées : <span style="font-weight: 600">{{ nightsText }}</span></p>
+          <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Le {{ endLabel }}, un autre voyageur peut arriver.</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{ noRange }}" hint-placeholder-val="{{ false }}">
+        <p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">Choisissez une première nuit puis le jour de fin dans le calendrier. Vous pourrez ensuite bloquer ces dates ou les réserver pour un voyageur.</p>
+      </sc-if>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap">
+        <sc-if value="{{ hasRange }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="KASALYA.Button" variant="accent" size="md" on-click="{{ blockNow }}">Bloquer ces dates</x-import><x-import component-from-global-scope="KASALYA.Button" variant="outline" size="md" icon="calendar-03" on-click="{{ openReserve }}">Réserver pour un voyageur</x-import><x-import component-from-global-scope="KASALYA.Button" variant="subtle" size="md" on-click="{{ clearRange }}">Annuler</x-import></sc-if>
+        <sc-if value="{{ noRange }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="KASALYA.Button" variant="accent" size="md" disabled="{{ yes }}">Bloquer ces dates</x-import><x-import component-from-global-scope="KASALYA.Button" variant="outline" size="md" icon="calendar-03" disabled="{{ yes }}">Réserver pour un voyageur</x-import></sc-if>
+      </div>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 class="heading-16" style="margin: 0">Périodes bloquées par vous</h2>
+      <sc-if value="{{ hasBlocks }}" hint-placeholder-val="{{ true }}">
+        <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="2">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 15px; border: 1px solid var(--border-subtle); border-radius: var(--radius-15)">
+            <span class="text-14">{{ b.label }}</span>
+            <button type="button" class="ks-tip" aria-label="Libérer ces dates" data-tip="Libérer ces dates" onClick="{{ b.release }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7.5a4 4 0 0 1 7.6-1.7"></path></svg></button>
+          </div>
+        </sc-for>
+      </sc-if>
+      <sc-if value="{{ noBlocks }}" hint-placeholder-val="{{ false }}">
+        <p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">Aucune période bloquée.</p>
+      </sc-if>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 class="heading-16" style="margin: 0">Réservations sur ce logement</h2>
+      <sc-for list="{{ reserved }}" as="r" hint-placeholder-count="2">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 15px; background: var(--bg-page); border-radius: var(--radius-15)">
+          <span class="text-14">{{ r.label }}</span>
+          <a class="ks-tip" href="{{ r.href }}" aria-label="{{ r.aria }}" data-tip="{{ r.aria }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></a>
+        </div>
+      </sc-for>
+    </section>
+    <x-import component-from-global-scope="KASALYA.Banner" icon="shield-check" tone="page">Les dates réservées ne peuvent être ni bloquées ni libérées. Pour libérer une réservation, annulez-la depuis sa fiche : le voyageur est alors remboursé à 100 %.</x-import>
+  </div>
+</div>
+    </main>
+  </div>
+<sc-if value="{{ mReserve }}" hint-placeholder-val="{{ false }}"><div class="ks-scrim" style="position: absolute; z-index: 50"><div class="ks-modal" role="dialog" aria-modal="true" aria-labelledby="rs-t" style="gap: 15px; padding: 30px; width: min(100%, 560px)"><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><h2 id="rs-t" class="heading-22" style="margin: 0">Réserver pour un voyageur</h2><x-import component-from-global-scope="KASALYA.IconButton" shape="round" icon="close" label="Fermer" on-click="{{ closeReserve }}"></x-import></div><p class="text-14" style="margin: 0; color: var(--text-muted-strong)">{{ propLabel }} · {{ nightsText }}</p><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px"><x-import component-from-global-scope="KASALYA.Field" label="Nom du voyageur" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="g1" type="text" value="{{ guestName }}" on-change="{{ setGuestName }}" aria-label="Nom du voyageur"></x-import></x-import><x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="g2" type="tel" inputmode="tel" value="{{ guestPhone }}" on-change="{{ setGuestPhone }}" aria-label="Numéro WhatsApp du voyageur"></x-import></x-import></div><x-import component-from-global-scope="KASALYA.Field" label="Nombre de voyageurs"><x-import component-from-global-scope="KASALYA.Input" id="g3" type="text" inputmode="numeric" value="{{ guestCount }}" on-change="{{ setGuestCount }}" aria-label="Nombre de voyageurs"></x-import></x-import><div style="display: flex; flex-direction: column; gap: 8px; padding: 15px 20px; border: 1px solid var(--border-subtle); border-radius: var(--radius-18)"><div style="display: flex; justify-content: space-between" class="text-14"><span>{{ nightsCount }} × {{ priceText }}</span><span>{{ stayText }}</span></div><div style="display: flex; justify-content: space-between" class="text-14"><span>Ménage</span><span>10 000 FCFA</span></div><div style="display: flex; justify-content: space-between" class="text-14"><span>Taxe de nuitée ({{ nightsCount }} × 1 000 FCFA)</span><span>{{ taxText }}</span></div><div style="display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--border-subtle)" class="heading-16"><span>Total du séjour</span><span>{{ totalText }}</span></div><div style="display: flex; justify-content: space-between" class="text-12"><span style="color: var(--text-muted-strong)">Commission KASALYA ({{ rateText }})</span><span>{{ commText }}</span></div><div style="display: flex; justify-content: space-between" class="text-12"><span style="color: var(--text-muted-strong)">Votre part</span><span style="font-weight: 600">{{ shareText }}</span></div></div><p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Le voyageur vous règle en dehors de l’application : vous enregistrez la réservation une fois le paiement convenu avec lui. Les dates deviennent indisponibles pour les autres voyageurs.<span style="display: block; margin-top: 6px; padding-left: 8px; border-left: 3px solid var(--border-default); font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-muted-strong)">[RÉSERVATION CRÉÉE PAR LE PROPRIÉTAIRE : COMMISSION ET ENCAISSEMENT, PROPOSITION, À CONFIRMER AVEC KASALYA]</span></p><div style="display: flex; gap: 10px; justify-content: flex-end"><x-import component-from-global-scope="KASALYA.Button" variant="subtle" size="md" on-click="{{ closeReserve }}">Annuler</x-import><x-import component-from-global-scope="KASALYA.Button" variant="accent" size="md" disabled="{{ cantSave }}" on-click="{{ saveReserve }}">Enregistrer la réservation</x-import></div></div></div></sc-if><sc-if value="{{ mDone }}" hint-placeholder-val="{{ false }}"><div class="ks-scrim" style="position: absolute; z-index: 50"><div class="ks-modal" role="dialog" aria-modal="true" aria-labelledby="mDone-t" style="align-items: center; text-align: center; gap: 15px; padding: 30px"><div style="align-self: flex-end; margin: -10px -10px 0 0"><x-import component-from-global-scope="KASALYA.IconButton" shape="round" icon="close" label="Fermer" on-click="{{ closeDone }}"></x-import></div><h2 id="mDone-t" class="heading-22" style="margin: 0">Réservation enregistrée</h2><p class="text-14" style="margin: 0; color: var(--text-muted-strong)">{{ doneText }}</p><div style="display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 5px"><x-import component-from-global-scope="KASALYA.Button" variant="accent" size="md" as="a" href="ReservationDetail020.dc.html">Voir la réservation</x-import><button type="button" style="height:44px;padding:0 20px;border-radius:9999px;border:1px solid var(--border-control);background:var(--bg-surface);color:var(--text-default);font:500 14px/20px var(--font-sans);cursor:pointer;" onClick="{{ closeDone }}">Fermer</button></div></div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const DEFAULTS = {};
+class Component extends DCLogic {
+  renderVals() {
+    const M = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+    const MF = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+    const TODAY = '2026-12-07';
+    const lab = iso => parseInt(iso.slice(8, 10), 10) + ' ' + M[parseInt(iso.slice(5, 7), 10) - 1];
+    const shift = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+    const nightsOf = (s, e) => { const o = []; for (let d = s; d < e; d = shift(d, 1)) o.push(d); return o; };
+    const props = [
+      { id: 'studio', label: 'Studio meublé moderne', reserved: [['2026-12-05', '2026-12-09', 'Jean-Marc A. · 5 – 9 déc. · en cours', 'ReservationDetail014.dc.html'], ['2026-12-18', '2026-12-22', 'Awa K. · 18 – 22 déc.', 'ReservationDetail.dc.html']], blocks: [['2026-12-26', '2026-12-28']] },
+      { id: 'apt', label: 'Appartement 2 pièces', reserved: [['2026-12-12', '2026-12-14', 'Ibrahim T. · 12 – 14 déc.', 'ReservationDetail017.dc.html'], ['2026-12-19', '2026-12-22', 'Koffi N. · 19 – 22 déc. · réservée par vous', 'ReservationDetail020.dc.html']], blocks: [] },
+      { id: 'villa', label: 'Villa avec piscine', reserved: [['2026-12-28', '2027-01-02', 'Mariame D. · 28 déc. – 2 janv. · paiement en attente', 'ReservationDetail016.dc.html']], blocks: [['2026-12-10', '2026-12-12']] }
+    ];
+    const st = Object.assign({}, DEFAULTS, this.state || {});
+    const val = e => String(e && e.target ? e.target.value : (e == null ? '' : e));
+    const cur = st.prop || 'studio';
+    const month = st.month || '2026-12';
+    const P = props.find(p => p.id === cur);
+    const blocks = (st.blocks && st.blocks[cur]) || P.blocks;
+    const range = st.range || { start: null, end: null };
+    const reservedSet = {}, blockedSet = {};
+    const extra = (st.extra && st.extra[cur]) || [];
+    P.reserved.concat(extra).forEach(r => nightsOf(r[0], r[1]).forEach(d => { reservedSet[d] = true; }));
+    blocks.forEach(b => nightsOf(b[0], b[1]).forEach(d => { blockedSet[d] = true; }));
+    const free = d => d >= TODAY && !reservedSet[d] && !blockedSet[d];
+    const canEnd = d => !!range.start && !range.end && d > range.start && nightsOf(range.start, d).every(free);
+    const pick = d => {
+      if (!range.start || range.end) { if (free(d)) this.setState({ range: { start: d, end: null } }); return; }
+      if (canEnd(d)) { this.setState({ range: { start: range.start, end: d } }); return; }
+      if (free(d)) this.setState({ range: { start: d, end: null } });
+    };
+    const y = parseInt(month.slice(0, 4), 10), mo = parseInt(month.slice(5, 7), 10);
+    const lead = (new Date(Date.UTC(y, mo - 1, 1)).getUTCDay() + 6) % 7;
+    const dim = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+    const cells = [];
+    for (let i = 0; i < lead; i++) cells.push({ blank: true, day: false });
+    for (let i = 1; i <= dim; i++) {
+      const d = month + '-' + String(i).padStart(2, '0');
+      const isRes = !!reservedSet[d], isBlk = !!blockedSet[d], past = d < TODAY;
+      const isS = d === range.start, isE = d === range.end, inR = range.start && range.end && d > range.start && d < range.end;
+      const cls = ['ks-cal__day', isRes && 'is-unavailable is-reserved', isBlk && 'is-blocked', past && 'is-past', isS && 'is-start', isE && 'is-end', inR && 'is-range', isS && !range.end && 'is-solo', d === TODAY && 'is-today'].filter(Boolean).join(' ');
+      const state = isRes ? 'réservé par un voyageur' : isBlk ? 'bloqué par vous' : past ? 'passé' : isS ? 'première nuit' : isE ? 'jour de fin' : 'libre';
+      cells.push({ blank: false, day: true, n: i, cls, disabled: !(free(d) || canEnd(d)), aria: i + ' ' + MF[mo - 1].toLowerCase() + ', ' + state, pick: () => pick(d) });
+    }
+    const has = !!(range.start && range.end);
+    const ns = has ? nightsOf(range.start, range.end) : [];
+    const nightsText = has ? (ns.length === 1 ? 'le ' + lab(ns[0]) : 'du ' + lab(ns[0]) + ' au ' + lab(ns[ns.length - 1])) + ' (' + ns.length + (ns.length > 1 ? ' nuits)' : ' nuit)') : '';
+    const setBlocks = nb => this.setState({ blocks: Object.assign({}, st.blocks || {}, { [cur]: nb }), range: { start: null, end: null } });
+    const go = n => { const t = new Date(Date.UTC(y, mo - 1 + n, 1)); this.setState({ month: t.getUTCFullYear() + '-' + String(t.getUTCMonth() + 1).padStart(2, '0') }); };
+    const PRICE = { studio: 35000, apt: 45000, villa: 120000 };
+    const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
+    const nN = ns.length, stay = nN * PRICE[cur], sub = stay + 10000, tax = nN * 1000, rate = nN >= 8 ? 6 : nN >= 3 ? 8 : 10, comm = Math.round(stay * rate / 100);
+    const gName = st.guestName || '', gPhone = st.guestPhone || '', gCount = st.guestCount == null ? '2' : String(st.guestCount);
+    const initials = n => { const p = n.trim().split(/\s+/); return p.length > 1 ? p[0] + ' ' + p[p.length - 1][0] + '.' : p[0]; };
+    const saveReserve = () => {
+      const lbl = initials(gName) + ' · ' + lab(range.start) + ' – ' + lab(range.end) + ' · réservée par vous';
+      const ex = Object.assign({}, st.extra || {}, { [cur]: extra.concat([[range.start, range.end, lbl, 'ReservationDetail020.dc.html']]) });
+      this.setState({ extra: ex, range: { start: null, end: null }, modal: 'done', doneText: gName.trim() + ' · ' + nightsText + '. Ces dates ne sont plus disponibles pour les autres voyageurs.' });
+    };
+    return {
+      yes: true, no: false,
+      mReserve: st.modal === 'reserve', mDone: st.modal === 'done', doneText: st.doneText || '',
+      openReserve: () => this.setState({ modal: 'reserve' }), closeReserve: () => this.setState({ modal: null }), closeDone: () => this.setState({ modal: null }),
+      propLabel: P.label, nightsCount: nN, priceText: fmt(PRICE[cur]), stayText: fmt(stay), taxText: fmt(tax), totalText: fmt(sub + tax), commText: fmt(comm), rateText: rate + ' %, offre Premium', shareText: fmt(sub - comm),
+      guestName: gName, guestPhone: gPhone, guestCount: gCount,
+      setGuestName: e => this.setState({ guestName: val(e) }), setGuestPhone: e => this.setState({ guestPhone: val(e) }), setGuestCount: e => this.setState({ guestCount: val(e).replace(/\D/g, '') }),
+      cantSave: !(gName.trim() && gPhone.replace(/\D/g, '').length >= 8 && has),
+      saveReserve,
+      props: props.map(p => ({ label: p.label, on: p.id === cur, pick: () => this.setState({ prop: p.id, range: { start: null, end: null } }) })),
+      monthTitle: MF[mo - 1] + ' ' + y, noPrev: month <= '2026-12', prevMonth: () => go(-1), nextMonth: () => go(1),
+      cells,
+      hasRange: has, noRange: !has, nightsText, endLabel: has ? lab(range.end) : '',
+      blockNow: () => setBlocks(blocks.concat([[range.start, range.end]])),
+      clearRange: () => this.setState({ range: { start: null, end: null } }),
+      blocks: blocks.map((b, i) => ({ label: lab(b[0]) + ' – ' + lab(b[1]) + ' · ' + nightsOf(b[0], b[1]).length + (nightsOf(b[0], b[1]).length > 1 ? ' nuits' : ' nuit'), release: () => setBlocks(blocks.filter((_, j) => j !== i)) })),
+      hasBlocks: blocks.length > 0, noBlocks: blocks.length === 0,
+      reserved: P.reserved.concat(extra).map(r => ({ label: r[2], href: r[3], aria: 'Voir la réservation, ' + r[2] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

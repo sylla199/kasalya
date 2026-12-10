@@ -1,0 +1,36 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 120,
+      "w": 1440,
+      "h": 6200,
+      "title": "Landing page, bureau",
+      "is_interactive": true
+    },
+    {
+      "file": "Mobile.dc.html",
+      "x": 1560,
+      "y": 120,
+      "w": 390,
+      "h": 8000,
+      "title": "Landing page, mobile",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "t1",
+      "x": 0,
+      "y": 40,
+      "w": 240,
+      "maxW": 1400,
+      "text": "KASALYA, landing page",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

@@ -1,0 +1,99 @@
+/* KASALYA : couche d'accessibilité visuelle (contrastes)
+   Chargée après tokens.css et bundle.css. Ne modifie pas le design system :
+   elle renforce les valeurs trop claires (fond de page, bordures, badges, accents).
+   Cibles : texte 4,5:1 minimum, contours des champs et icônes 3:1, séparations visibles. */
+
+:root, [data-theme="light"] {
+  /* Fonds : le blanc des cartes doit se détacher du fond de page */
+  /* Gris léger et blanc : moins de bleu à l'écran (demande du 9 déc. 2026) */
+  --bg-page: #F3F4F5;
+  --bg-muted: #E6E9EB;
+  --bg-hover: #EDEFF0;
+  --bg-selected: #DCE9EE;
+  --pattens-50: #F0F2F3;
+  --pattens-100: #E4E8EA;
+  --pattens-200: #D5DBDE;
+  --mist-200: #E8EBED;
+  --mist-300: #D3D8DB;
+  --mist-400: #98A3A9;
+
+  /* Bordures et séparateurs */
+  --border-subtle: #C3CACE;
+  --border-default: #8A959B;
+  --border-control: #5A666D;
+
+  /* Textes secondaires */
+  --text-muted: #4B5960;
+  --text-muted-strong: #38464D;
+  --text-link: #00627A;
+  /* Règle 60-30-10 : texte courant en gris foncé, bleu pétrole réservé aux titres, liens et navigation */
+  --text-default: #1E282C;
+
+  /* Accents utilisés comme texte ou comme graphique sur fond clair */
+  --sky-700: #0A6D85;
+  --sky-800: #0A647B;
+  --tangerine-600: #B8441F;
+  --accent-strong: #B8441F;
+  --danger: #B3382C;
+  --toggle-off: #7F98A3;
+
+  /* Pastilles de statut : un cran plus soutenues */
+  --status-delivered: #BDE8D3;
+  --status-paid: #A9E3C8;
+  --status-draft: #E1E5E7;
+  --status-confirmed: #B3D9E6;
+  --status-sent: #E6E9EB;
+  --status-order: #E1E5E7;
+  --status-invoiced: #F6E1A8;
+  --status-cancelled: #F6CFCA;
+  --status-partial: #FFD0C2;
+  --status-unpaid: #F0B8B0;
+}
+
+/* Règle des contours : le fond OU la bordure, jamais les deux.
+   - Un élément rempli (bouton, statut, bandeau, pastille, avatar, chip) n'a pas de contour : sa couleur de fond le dessine.
+   - Un contour ne reste que là où il EST la forme (champ de saisie, bouton « outline », case à cocher, séparateur)
+     ou là où il marque l'état « sélectionné » (chip, option). */
+.ks-chip { box-shadow: none; }
+.ks-chip.is-selected { box-shadow: inset 0 0 0 2px var(--primary); }
+
+/* Éléments pleins : aucun contour, le fond est assez soutenu pour se détacher de la page */
+.ks-btn--subtle { background: var(--bg-muted); }
+.ks-btn--subtle:hover:not(:disabled) { background: var(--bg-selected); }
+.ks-banner--page { background: var(--bg-muted); }
+.ks-trust:not(.ks-trust--photo) { background: var(--bg-muted); }
+.ks-avatar { border-color: transparent; }
+.ks-iconbtn:not(.is-plain):not(.is-active):not(.ks-stepper__btn):not(.ks-prop__fav) { border-color: transparent; }
+.ks-paystatus { border-color: transparent; }
+.ks-payopt:not(.is-selected) { border-color: transparent; }
+
+/* Pastille de notification et badge d'onglet : anneau de la couleur de surface pour les détacher de l'icône */
+.ks-count, .ks-tabbar__badge { box-shadow: 0 0 0 2px var(--bg-surface); }
+
+/* Titres et chiffres clés : bleu pétrole de la marque (sauf sur fond sombre ou sur photo : volet image des pages de connexion, éléments déjà en blanc) */
+:where(h1, h2, h3, h4, [class*="heading-"], [class*="display-"]):not(.ks-pricing *):not(.ks-sidebar *):not(.bo-brand *):not(.ks-authaside *):not(.ks-authaside__title):not([style*="color: var(--white)"]):not([style*="color:var(--white)"]) { color: var(--dianne-900) !important; }
+.ks-authaside__title, .ks-authaside__sub { color: var(--white); text-shadow: 0 2px 12px rgba(0,0,0,.55); }
+
+/* Éléments dont le fond reposait sur la couleur de texte : on garde le bleu pétrole de la marque */
+.ks-faq__toggle { background: var(--dianne-900); }
+.ks-faq__btn .ks-faq__q, .ks-faq__btn { color: var(--dianne-900); }
+
+/* Logo : marque seule (favicon) sur tous les écrans. Menu réduit : la marque reste visible. */
+body:has(.ks-sbtoggle-in:checked) .ow-brand .ks-logo--icon .ks-logo__word { display: inline-flex; }
+
+/* Logo blanc sur photo (pages Connexion, Mot de passe oublié) */
+.ow-logo-light .ks-logo { color: var(--white); }
+
+/* Infobulles en texte : le libellé d'une icône d'action s'affiche au survol (souris) et au focus (clavier).
+   Le design system n'en propose pas : on lit le libellé accessible (aria-label), donc le texte reste celui de la lecture d'écran. */
+.ks-iconbtn[aria-label]:not(.ks-stepper__btn):not(.ks-prop__fav), .ow-top a[aria-label] { position: relative; }
+.ks-iconbtn[aria-label]:not(.ks-stepper__btn):not(.ks-prop__fav)::after, .ow-top a[aria-label]::after {
+  content: attr(aria-label); position: absolute; z-index: 80; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: 240px; padding: 6px 10px; border-radius: 8px;
+  background: var(--text-default); color: var(--white); font-size: 12px; line-height: 16px; font-weight: 600; text-align: center; white-space: nowrap;
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .12s ease;
+}
+.ks-iconbtn[aria-label]:not(.ks-stepper__btn):not(.ks-prop__fav):focus-visible::after, .ow-top a[aria-label]:focus-visible::after { opacity: 1; visibility: visible; }
+.ks-iconbtn[aria-label]:not(.ks-stepper__btn):not(.ks-prop__fav):hover::after, .ow-top a[aria-label]:hover::after { opacity: 1; visibility: visible; transition-delay: .25s; }
+/* En haut à droite de la page : l'infobulle s'aligne sur le bord droit pour ne pas sortir de l'écran */
+.ow-top a[aria-label]::after, .ks-modal .ks-iconbtn[aria-label]::after { left: auto; right: 0; transform: none; }

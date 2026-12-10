@@ -1,0 +1,90 @@
+/* KASALYA : couche d'accessibilité visuelle (contrastes)
+   Chargée après tokens.css et bundle.css. Ne modifie pas le design system :
+   elle renforce les valeurs trop claires (fond de page, bordures, badges, accents).
+   Cibles : texte 4,5:1 minimum, contours des champs et icônes 3:1, séparations visibles. */
+
+:root, [data-theme="light"] {
+  /* Fonds : le blanc des cartes doit se détacher du fond de page */
+  --bg-page: #F1F2F3;
+  --bg-muted: #E4E6E8;
+  --bg-hover: #EBEDEE;
+  --bg-selected: #DDE0E3;
+  --pattens-50: #F5F6F7;
+  --pattens-100: #E6E8EA;
+  --pattens-200: #D5D9DC;
+  --mist-200: #E6E8EA;
+  --mist-300: #D0D4D7;
+  --mist-400: #9AA3A8;
+  --scrim: rgba(20, 25, 28, .45);
+  --shadow-raised: 0 9px 20px 0 rgba(0, 0, 0, 0.08);
+  --shadow-popup: 0 -9px 20px 0 rgba(0, 0, 0, 0.08);
+  --shadow-control: 0 1px 4px 0 rgba(0, 0, 0, 0.08);
+  --shadow-overlay: 0 24px 32px 4px rgba(0, 0, 0, 0.14);
+
+  /* Bordures et séparateurs */
+  --border-subtle: #D0D4D7;
+  --border-default: #8D969B;
+  --border-control: #5F6A70;
+
+  /* Textes secondaires */
+  --text-muted: #4B5960;
+  --text-muted-strong: #38464D;
+  --text-link: #00627A;
+  /* Règle 60-30-10 : texte courant en gris foncé, bleu pétrole réservé aux titres, liens et navigation */
+  --text-default: #1E282C;
+
+  /* Accents utilisés comme texte ou comme graphique sur fond clair */
+  --sky-700: #0A6D85;
+  --sky-800: #0A647B;
+  --tangerine-600: #B8441F;
+  --accent-strong: #B8441F;
+  --danger: #B3382C;
+  --toggle-off: #7F98A3;
+
+  /* Pastilles de statut : un cran plus soutenues */
+  --status-delivered: #BDE8D3;
+  --status-paid: #A9E3C8;
+  --status-draft: #E4E6E8;
+  --status-confirmed: #D5D9DC;
+  --status-sent: #EBEDEE;
+  --status-order: #E4E6E8;
+  --status-invoiced: #F6E1A8;
+  --status-cancelled: #F6CFCA;
+  --status-partial: #FFD0C2;
+  --status-unpaid: #F0B8B0;
+}
+
+/* Boutons ronds (retour, fermer) : fond gris neutre au lieu d'un voile bleu */
+.ks-iconbtn.ks-iconbtn--round[aria-label="Retour"],
+.ks-iconbtn.ks-iconbtn--round[aria-label="Fermer les filtres"] { background: rgba(0, 0, 0, .06) !important; }
+.ks-iconbtn.ks-iconbtn--round[aria-label="Retour"]:hover,
+.ks-iconbtn.ks-iconbtn--round[aria-label="Fermer les filtres"]:hover { background: rgba(0, 0, 0, .12) !important; }
+
+/* Éléments qui reposaient uniquement sur une teinte claire : on ajoute un contour */
+.ks-status { box-shadow: inset 0 0 0 1px rgba(2, 66, 81, .28); }
+.ks-chip { box-shadow: inset 0 0 0 1px var(--border-default); }
+.ks-chip.is-selected { box-shadow: inset 0 0 0 2px var(--primary); }
+.ks-banner { box-shadow: inset 0 0 0 1px var(--border-default); }
+.ks-banner--accent { box-shadow: inset 0 0 0 1px var(--accent-strong); }
+.ks-trust { box-shadow: inset 0 0 0 1px var(--border-default); }
+.ks-btn--subtle, .ks-pagebtn { box-shadow: inset 0 0 0 1px var(--border-default); }
+.ks-pagebtn.is-current { box-shadow: none; }
+.ks-btn--secondary { border-color: #2B8FA9; }
+.ks-btn--accent { border-color: #D2593A; }
+.ks-btn--danger { border-color: var(--danger-text); }
+.ks-stat--accent, .ks-stat--secondary { border-color: var(--border-default); }
+.ks-progress { box-shadow: inset 0 0 0 1px var(--border-default); }
+.ks-navitem.is-active { box-shadow: inset 4px 0 0 var(--primary); }
+.ks-card--page { box-shadow: inset 0 0 0 1px var(--border-subtle); }
+.ks-modcard, .ks-modopt { border-color: var(--border-subtle); }
+.ks-count, .ks-tabbar__badge { box-shadow: 0 0 0 2px var(--bg-surface); }
+
+/* Étapes : un seul remplissage gris clair avec contour (au lieu de trois teintes) */
+.ks-stepcards__item { background: var(--white) !important; box-shadow: inset 0 0 0 1px var(--border-subtle); }
+
+/* Titres et chiffres clés : bleu pétrole de la marque (sauf sur fond sombre) */
+:where(h1, h2, h3, h4, [class*="heading-"], [class*="display-"]):not(.ks-pricing *):not(.ks-sidebar *):not(.bo-brand *) { color: var(--dianne-900) !important; }
+
+/* Éléments dont le fond reposait sur la couleur de texte : on garde le bleu pétrole de la marque */
+.ks-faq__toggle { background: var(--dianne-900); }
+.ks-faq__btn .ks-faq__q, .ks-faq__btn { color: var(--dianne-900); }
