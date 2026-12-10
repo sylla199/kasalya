@@ -463,6 +463,11 @@
       side.style.setProperty('background-color', sideBg, 'important');
       side.id = id;
       side.tabIndex = -1;
+      /* Sans backdrop : Bootstrap insère un fond noir semi-transparent sur
+         toute la page à l'ouverture de tout offcanvas, qu'il soit tiroir ou
+         statique — un repli en rail d'icônes ne doit pas assombrir la page. */
+      side.setAttribute('data-bs-backdrop', 'false');
+      side.setAttribute('data-bs-scroll', 'true');
       if (toggle){
         /* Garder le "for" : au-delà de 992px, offcanvas-lg reste statique
            (le tiroir Bootstrap ne fait rien) — c'est alors l'ancienne case
