@@ -52,7 +52,7 @@ a{color:inherit}
               <x-import component-from-global-scope="KASALYA.Field" label="Mot de passe"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp" icon="lock-password" value="motdepasse1" aria-label="Mot de passe"></x-import></x-import>
               <a class="ks-link text-14" href="MotDePasseOublie.dc.html" style="align-self: flex-start">Mot de passe oublié ?</a>
             </div>
-            <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" as="a" href="Logements.dc.html" block="{{ yes }}">Se connecter</x-import>
+            <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" as="a" href="Dashboard.dc.html" block="{{ yes }}">Se connecter</x-import>
           </sc-if>
           <sc-if value="{{ isWa }}" hint-placeholder-val="{{ false }}">
             <div class="ks-authcard__form">
@@ -62,7 +62,7 @@ a{color:inherit}
                 <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><button type="button" class="ks-link text-14" onClick="{{ backToPhone }}" style="align-self: flex-start; background: none; border: 0; padding: 0; cursor: pointer">Modifier le numéro</button><button type="button" class="ks-link text-14" onClick="{{ resend }}" style="align-self: flex-start; background: none; border: 0; padding: 0; cursor: pointer">Renvoyer le code</button></div>
               </sc-if>
             </div>
-            <sc-if value="{{ codeSent }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" as="a" href="Logements.dc.html" block="{{ yes }}">Se connecter</x-import></sc-if>
+            <sc-if value="{{ codeSent }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" as="a" href="Dashboard.dc.html" block="{{ yes }}">Se connecter</x-import></sc-if>
             <sc-if value="{{ codeNotSent }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" block="{{ yes }}" on-click="{{ sendCode }}">Recevoir le code sur WhatsApp</x-import></sc-if>
           </sc-if>
         </div>

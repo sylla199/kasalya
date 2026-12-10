@@ -28,7 +28,7 @@ window.__HANDOFF = {
       "label": "Espace propriétaire",
       "dir": "web",
       "view": "desktop",
-      "entry": "Dashboard.dc.html",
+      "entry": "Connexion.dc.html",
       "screens": [
         {
           "file": "Abonnement.dc.html",
@@ -618,7 +618,7 @@ window.__HANDOFF = {
       "label": "Back-office administrateur",
       "dir": "admin",
       "view": "desktop",
-      "entry": "Dashboard.dc.html",
+      "entry": "Connexion.dc.html",
       "screens": [
         {
           "file": "Abonnements.dc.html",

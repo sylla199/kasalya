@@ -132,6 +132,13 @@
     /* Sur un écran de téléphone, le châssis n'a plus de sens : il réduirait
        une maquette déjà à l'étroit. La scène prend toute la place. */
     .stage.framed{padding:0;}
+    /* .tabs et .devices sont plus larges que leur contenu intrinsèque ne le
+       laisse rétrécir (boutons en white-space:nowrap) : sans ça, ils forcent
+       toute la barre — et donc la page — à déborder horizontalement en
+       dessous de ~675px, même si .bar elle-même passe à la ligne. On les
+       laisse défiler sur eux-mêmes plutôt que déborder. */
+    .tabs,.devices{max-width:100%;min-width:0;overflow-x:auto;scrollbar-width:none;}
+    .tabs::-webkit-scrollbar,.devices::-webkit-scrollbar{display:none;}
   }
 </style>
 </head>
@@ -430,6 +437,7 @@
       '[style*="grid-template-columns:repeat("],[style*="grid-template-columns: repeat("]{' +
       'grid-template-columns:1fr!important' +
       '}' +
+      '.kpi-hero-row{grid-template-columns:1fr!important}' +
       '}';
     doc.head.appendChild(style);
 
@@ -489,7 +497,39 @@
       g.style.setProperty('--bs-gutter-y', gap);
       g.classList.add('row', 'row-cols-1', 'row-cols-sm-2', 'row-cols-xl-4');
       var kids = g.children;
-      for (var k=0;k<kids.length;k++) kids[k].classList.add('col');
+      for (var k=0;k<kids.length;k++){
+        kids[k].classList.add('col');
+        /* L'écart entre les cartes est réel (20px, restauré ci-dessus) mais
+           invisible : .ks-card--page reprend volontairement le fond de la
+           page (--bg-page), vérifié identique sur la maquette brute (?raw=1)
+           — ce n'est pas une régression de cette passe. Validé avec
+           l'utilisateur : fond blanc sur les cartes KPI pour rendre l'écart
+           perceptible, appliqué ici seulement (couche de revue), jamais
+           écrit dans les maquettes elles-mêmes. */
+        var card = kids[k].classList.contains('ks-card--page') ? kids[k] : kids[k].querySelector('.ks-card--page');
+        /* Pas de séparateur en trait : un border-left droit sur une carte au
+           rayon arrondi (var(--radius-30)) rend une arc cassé, pas une ligne
+           (constaté à l'écran, retiré). Le fond blanc + l'écart de 20px
+           suffisent à distinguer les cartes entre elles. */
+        if (card) card.style.setProperty('background', 'var(--bg-surface)', 'important');
+      }
+    }
+
+    /* Disposition "abonnement en vedette + grille 2×2" (tableau de bord
+       propriétaire) : section[aria-label="Chiffres clés"] n'est plus un
+       repeat(N,...) uniforme (elle porte .kpi-hero-row), donc hors de la
+       boucle ci-dessus — elle garde son display:grid natif, déjà repris par
+       @media (max-width:700px) plus haut pour s'empiler. Seul le même fond
+       blanc sur les cartes KPI (pas sur la carte vedette, qui a déjà sa
+       propre couleur) reste à poser ici ; pas de séparateur ligne : l'écart
+       entre carte vedette et grille suffit, et un trait cassait sur le
+       rayon des cartes (essayé, retiré). */
+    var heroGrids = el.querySelectorAll('.kpi-hero-grid');
+    for (var hg=0; hg<heroGrids.length; hg++){
+      var heroCards = heroGrids[hg].querySelectorAll('.ks-card--page');
+      for (var hc=0; hc<heroCards.length; hc++){
+        heroCards[hc].style.setProperty('background', 'var(--bg-surface)', 'important');
+      }
     }
 
     /* Pas de wrapper .table-responsive : chaque <table> des maquettes est déjà
