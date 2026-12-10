@@ -88,7 +88,7 @@ body:has(.ks-sbtoggle-in:checked) .ow-brand{justify-content:center;padding-left:
   </div>
   <div style="display: flex; align-items: center; gap: 10px"></div>
 </header>
-<div style="max-width: 820px; width: 100%; display: flex; flex-direction: column; gap: 25px; flex: 1; min-height: 0; overflow-y: auto">
+<div style="max-width: 820px; width: 100%; display: flex; flex-direction: column; gap: 25px">
   <x-import component-from-global-scope="KASALYA.StepProgress" step="4" total="5" label="Prix et frais"></x-import>
   <div style="display: flex; flex-direction: column; gap: 20px">
     <div style="display: flex; flex-direction: column; gap: 5px">
@@ -97,7 +97,7 @@ body:has(.ks-sbtoggle-in:checked) .ow-brand{justify-content:center;padding-left:
     </div>
     <div class="ks-formgrid" style="--ks-cols: 2">
       <x-import component-from-global-scope="KASALYA.Field" label="Prix par nuit en semaine, en FCFA" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="p1" type="text" inputmode="numeric" value="{{ weekdayRaw }}" on-change="{{ setWeekday }}" aria-label="Prix par nuit en semaine"></x-import></x-import>
-      <x-import component-from-global-scope="KASALYA.Field" label="Prix par nuit le week-end, en FCFA" hint="Vendredi et samedi. [RÈGLE À CONFIRMER AVEC KASALYA]"><x-import component-from-global-scope="KASALYA.Input" id="p2" type="text" inputmode="numeric" value="{{ weekendRaw }}" on-change="{{ setWeekend }}" aria-label="Prix par nuit le week-end"></x-import></x-import>
+      <x-import component-from-global-scope="KASALYA.Field" label="Prix par nuit le week-end, en FCFA"><x-import component-from-global-scope="KASALYA.Input" id="p2" type="text" inputmode="numeric" value="{{ weekendRaw }}" on-change="{{ setWeekend }}" aria-label="Prix par nuit le week-end"></x-import><span class="ks-field__msg text-12">Vendredi et samedi.<span style="display: block; margin-top: 6px; padding-left: 8px; border-left: 3px solid var(--border-default); font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-muted-strong)">[RÈGLE À CONFIRMER AVEC KASALYA]</span></span></x-import>
       <x-import component-from-global-scope="KASALYA.Field" label="Frais de ménage par séjour, en FCFA"><x-import component-from-global-scope="KASALYA.Input" id="p3" type="text" inputmode="numeric" value="{{ cleaning }}" on-change="{{ noop }}" aria-label="Frais de ménage"></x-import></x-import>
       <x-import component-from-global-scope="KASALYA.Field" label="Séjour minimum"><x-import component-from-global-scope="KASALYA.Select" id="min" value="{{ nights }}" options="{{ nightOpts }}" on-change="{{ setNights }}"></x-import></x-import>
     </div>
@@ -116,7 +116,7 @@ body:has(.ks-sbtoggle-in:checked) .ow-brand{justify-content:center;padding-left:
         <p class="text-14" style="margin: 0"><span style="font-weight: 600">{{ recvWeekday }} FCFA</span> la nuit en semaine</p>
         <p class="text-14" style="margin: 0"><span style="font-weight: 600">{{ recvWeekend }} FCFA</span> la nuit le week-end</p>
         <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">+ {{ recvCleaning }} FCFA de ménage par séjour</p>
-        <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Commission KASALYA sur le prix des nuits seulement : Classique 12 %, 10 % ou 8 % selon la durée du séjour (1–2, 3–7, 8 nuits et plus) ; Premium 10 %, 8 % ou 6 %. Ménage et taxe de nuitée exclus. [COMMISSION : PROPOSITION, À CONFIRMER AVEC KASALYA]</p>
+        <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Commission KASALYA sur le prix des nuits seulement : Classique 12 %, 10 % ou 8 % selon la durée du séjour (1–2, 3–7, 8 nuits et plus) ; Premium 10 %, 8 % ou 6 %. Ménage et taxe de nuitée exclus.<span style="display: block; margin-top: 6px; padding-left: 8px; border-left: 3px solid var(--border-default); font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-muted-strong)">[COMMISSION : PROPOSITION, À CONFIRMER AVEC KASALYA]</span></p>
       </div>
     </section>
     </div>

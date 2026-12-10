@@ -50,7 +50,7 @@ a{color:inherit}
         <x-import component-from-global-scope="KASALYA.Field" label="Ville"><x-import component-from-global-scope="KASALYA.Select" id="ville" value="abj" options="{{ villes }}" on-change="{{ noop }}"></x-import></x-import>
         <x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp"><x-import component-from-global-scope="KASALYA.Input" id="wa" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import></x-import>
       </div>
-      <x-import component-from-global-scope="KASALYA.Banner" icon="shield-check" tone="accent">Pour vérifier votre profil, KASALYA vous demandera une pièce d’identité et un justificatif du logement. Vous les ajouterez depuis votre profil, quand vous voudrez. [LISTE DES PIÈCES : PROPOSITION, À CONFIRMER AVEC KASALYA]</x-import>
+      <x-import component-from-global-scope="KASALYA.Banner" icon="shield-check" tone="accent">Pour vérifier votre profil, KASALYA vous demandera une pièce d’identité et un justificatif du logement. Vous les ajouterez depuis votre profil, quand vous voudrez.<span style="display: block; margin-top: 6px; padding-left: 8px; border-left: 3px solid var(--border-default); font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-muted-strong)">[LISTE DES PIÈCES : PROPOSITION, À CONFIRMER AVEC KASALYA]</span></x-import>
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
         <a class="ks-link ks-link--muted text-14" href="AbonnementDebut.dc.html">Compléter plus tard</a>
         <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" as="a" href="AbonnementDebut.dc.html">Enregistrer et continuer</x-import>
