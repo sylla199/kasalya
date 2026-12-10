@@ -96,7 +96,7 @@ body:has(.ks-sbtoggle-in:checked) .ow-brand{justify-content:center;padding-left:
     <h1 class="heading-28" style="margin: 0">Réservation KS-2412-022</h1>
     
   </div>
-  <sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: 10px"><button type="button" class="ks-tip ks-tip--line" aria-label="Refuser la demande" data-tip="Refuser la demande" onClick="{{ askRefuse }}"><x-import component-from-global-scope="KASALYA.Icon" name="cancel-circle" size="20"></x-import></button><x-import component-from-global-scope="KASALYA.Button" variant="accent" size="md" icon="checkmark-circle-03" on-click="{{ askAccept }}">Accepter la demande</x-import></div></sc-if>
+  <sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: 10px"><x-import component-from-global-scope="KASALYA.Button" variant="outline" size="md" icon="cancel-circle" on-click="{{ askRefuse }}">Refuser la demande</x-import><x-import component-from-global-scope="KASALYA.Button" variant="accent" size="md" icon="checkmark-circle-03" on-click="{{ askAccept }}">Accepter la demande</x-import></div></sc-if>
 </header>
 <div style="display: flex; gap: 30px; align-items: flex-start">
   <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 25px">
