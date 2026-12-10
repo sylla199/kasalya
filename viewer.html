@@ -407,13 +407,29 @@
 
     /* Sous 992px, la barre latérale sort de la grille (position fixed,
        tiroir Bootstrap) : la colonne qu'elle y réservait doit être rendue
-       au contenu, sans quoi un vide de 264px reste à gauche de l'écran. */
+       au contenu, sans quoi un vide de 264px reste à gauche de l'écran.
+
+       En dessous de 700px (Téléphone/Grand téléphone — la Tablette à 834px
+       n'est pas concernée, vérifié visuellement), toute grille à colonnes
+       figées repeat(N, minmax(0,1fr)) — pas seulement les rangées KPI
+       transformées en .row par applyBootstrap, mais aussi les mises en page
+       à 2/3 colonnes qu'on laisse volontairement en CSS natif (ex. la paire
+       de graphiques du tableau de bord) — doit s'empiler en une colonne.
+       Sans ça, 2-3 colonnes figées dans ~390px de large écrasent leur
+       contenu au point de faire se chevaucher le texte des cartes. Les
+       grilles déjà passées en .row (classes Bootstrap) n'ont plus de
+       grid-template-columns en ligne et ne sont donc plus visées ici. */
     var style = doc.createElement('style');
     style.id = 'ks-bs-style';
     style.textContent =
       '@media (max-width:991.98px){' +
       '.ow-root,.bo-root{grid-template-columns:minmax(0,1fr)!important}' +
       '.ow-top,.bo-top,.ow-root main,.bo-root main{grid-column:1!important}' +
+      '}' +
+      '@media (max-width:700px){' +
+      '[style*="grid-template-columns:repeat("],[style*="grid-template-columns: repeat("]{' +
+      'grid-template-columns:1fr!important' +
+      '}' +
       '}';
     doc.head.appendChild(style);
 
