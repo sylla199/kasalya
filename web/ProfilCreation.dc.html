@@ -37,6 +37,7 @@ a{color:inherit}
         <h2 class="ks-authcard__title display-32" style="margin: 0">Présentez-vous aux voyageurs</h2>
         <p class="ks-authcard__sub body-20" style="margin: 0">Ces informations rassurent les voyageurs. KASALYA les vérifie avant de publier vos annonces.</p>
       </header>
+      <x-import component-from-global-scope="KASALYA.Banner" icon="checkmark-circle-03" tone="page">Votre compte est créé. Il ne reste qu’à compléter votre profil.</x-import>
       <div style="display: flex; gap: 20px; align-items: center">
         <x-import component-from-global-scope="KASALYA.PhotoUpload" label="Ajouter" aria-label="Photo ou logo"></x-import>
         <div style="display: flex; flex-direction: column; gap: 5px">
@@ -45,11 +46,23 @@ a{color:inherit}
         </div>
       </div>
       <div class="ks-formgrid" style="--ks-cols: 2">
-        <x-import component-from-global-scope="KASALYA.Field" label="Nom affiché" hint="Votre nom ou celui de votre agence."><x-import component-from-global-scope="KASALYA.Input" id="aff" value="Mariam Coulibaly" aria-label="Nom affiché"></x-import></x-import>
-        <x-import component-from-global-scope="KASALYA.Field" label="Type de propriétaire"><x-import component-from-global-scope="KASALYA.Select" id="typ" value="part" options="{{ types }}" on-change="{{ noop }}"></x-import></x-import>
+        <x-import component-from-global-scope="KASALYA.Field" label="Nom affiché" hint="Votre nom ou celui de votre agence."><x-import component-from-global-scope="KASALYA.Input" id="aff" value="{{ nom }}" on-change="{{ setNom }}" aria-label="Nom affiché"></x-import></x-import>
+        <x-import component-from-global-scope="KASALYA.Field" label="Type de propriétaire"><x-import component-from-global-scope="KASALYA.Select" id="typ" value="{{ typ }}" options="{{ types }}" on-change="{{ setTyp }}"></x-import></x-import>
         <x-import component-from-global-scope="KASALYA.Field" label="Ville"><x-import component-from-global-scope="KASALYA.Select" id="ville" value="abj" options="{{ villes }}" on-change="{{ noop }}"></x-import></x-import>
         <x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp"><x-import component-from-global-scope="KASALYA.Input" id="wa" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import></x-import>
+        <sc-if value="{{ isAgence }}" hint-placeholder-val="{{ false }}">
+          <x-import component-from-global-scope="KASALYA.Field" label="Nom commercial" hint="Facultatif."><x-import component-from-global-scope="KASALYA.Input" id="com" placeholder="Résidences Mariam" aria-label="Nom commercial"></x-import></x-import>
+        </sc-if>
       </div>
+      <section style="display: flex; flex-direction: column; gap: 10px">
+        <h2 class="heading-16" style="margin: 0">Ce que verra le voyageur</h2>
+        <div class="ks-card ks-card--page" style="display: flex; flex-direction: column; gap: 5px; padding: 20px">
+          <div style="display: flex; gap: 10px; align-items: center">
+            <x-import component-from-global-scope="KASALYA.Avatar" name="{{ nom }}"></x-import>
+            <span class="text-14">Proposé par {{ nom }}</span>
+          </div>
+        </div>
+      </section>
       <x-import component-from-global-scope="KASALYA.Banner" icon="shield-check" tone="accent">Pour vérifier votre profil, KASALYA vous demandera une pièce d’identité et un justificatif du logement. Vous les ajouterez depuis votre profil, quand vous voudrez.<span style="display: block; margin-top: 6px; padding-left: 8px; border-left: 3px solid var(--border-default); font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-muted-strong)">[LISTE DES PIÈCES : PROPOSITION, À CONFIRMER AVEC KASALYA]</span></x-import>
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
         <a class="ks-link ks-link--muted text-14" href="AbonnementDebut.dc.html">Compléter plus tard</a>
@@ -62,7 +75,11 @@ a{color:inherit}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
   renderVals() {
+    const nom = (this.state && this.state.nom) || 'Mariam Coulibaly';
+    const typ = (this.state && this.state.typ) || 'part';
     return { yes: true, no: false, noop: () => {},
+      nom, setNom: (v) => this.setState({ nom: v }),
+      typ, setTyp: (v) => this.setState({ typ: v }), isAgence: typ === 'agence',
       types: [{ value: 'part', label: 'Particulier' }, { value: 'agence', label: 'Agence ou société' }],
       villes: [{ value: 'abj', label: 'Abidjan' }, { value: 'bs', label: 'Grand-Bassam' }, { value: 'yam', label: 'Yamoussoukro' }, { value: 'bke', label: 'Bouaké' }] };
   }

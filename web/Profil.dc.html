@@ -109,12 +109,14 @@ button.ks-tip--line{border:1px solid var(--border-control);background:var(--bg-s
   </div>
   <div style="flex: 1; min-width: 0; max-width: 760px; display: flex; flex-direction: column; gap: 20px">
     <div class="ks-formgrid" style="--ks-cols: 2">
-      <x-import component-from-global-scope="KASALYA.Field" label="Nom complet"><x-import component-from-global-scope="KASALYA.Input" id="n" value="Mariam Coulibaly" aria-label="Nom complet"></x-import></x-import>
-      <x-import component-from-global-scope="KASALYA.Field" label="Nom commercial" hint="Facultatif."><x-import component-from-global-scope="KASALYA.Input" id="nc" value="" placeholder="Résidences Mariam" aria-label="Nom commercial"></x-import></x-import>
+      <x-import component-from-global-scope="KASALYA.Field" label="Nom affiché" hint="Votre nom ou celui de votre agence."><x-import component-from-global-scope="KASALYA.Input" id="n" value="Mariam Coulibaly" aria-label="Nom affiché"></x-import></x-import>
+      <x-import component-from-global-scope="KASALYA.Field" label="Type de propriétaire"><x-import component-from-global-scope="KASALYA.Select" id="t" value="{{ typ }}" options="{{ types }}" on-change="{{ setTyp }}"></x-import></x-import>
+      <sc-if value="{{ isAgence }}" hint-placeholder-val="{{ false }}">
+        <x-import component-from-global-scope="KASALYA.Field" label="Nom commercial" hint="Facultatif."><x-import component-from-global-scope="KASALYA.Input" id="nc" value="" placeholder="Résidences Mariam" aria-label="Nom commercial"></x-import></x-import>
+      </sc-if>
       <x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail"><x-import component-from-global-scope="KASALYA.Input" id="m" type="email" icon="mail-01" value="mariam.coulibaly@exemple.ci" aria-label="Adresse e-mail"></x-import></x-import>
       <x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp"><x-import component-from-global-scope="KASALYA.Input" id="w" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import></x-import>
       <x-import component-from-global-scope="KASALYA.Field" label="Ville"><x-import component-from-global-scope="KASALYA.Select" id="v" value="abj" options="{{ villes }}" on-change="{{ noop }}"></x-import></x-import>
-      <x-import component-from-global-scope="KASALYA.Field" label="Type de propriétaire"><x-import component-from-global-scope="KASALYA.Select" id="t" value="part" options="{{ types }}" on-change="{{ noop }}"></x-import></x-import>
     </div>
 <section class="ks-card ks-card--page" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px"><div style="display: flex; flex-direction: column; gap: 5px"><h2 class="heading-16" style="margin: 0">Vérification</h2><p class="text-14-regular" style="margin: 0">Pièce d’identité et justificatif du logement validés par KASALYA.</p></div><div style="display: flex; align-items: center; gap: 15px"><x-import component-from-global-scope="KASALYA.StatusBadge" status="confirme">Vérifié</x-import><a class="ks-tip" href="Verification.dc.html" aria-label="Voir mes pièces" data-tip="Voir mes pièces"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></a></div></section>
     <section class="ks-card ks-card--page" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px"><div style="display: flex; flex-direction: column; gap: 5px"><h2 class="heading-16" style="margin: 0">Mon abonnement</h2><p class="text-14-regular" style="margin: 0">Activé et suivi par KASALYA.</p></div><div style="display: flex; align-items: center; gap: 15px"><x-import component-from-global-scope="KASALYA.StatusBadge" status="confirme">Actif</x-import><a class="ks-tip" href="Abonnement.dc.html" aria-label="Voir le détail" data-tip="Voir le détail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></a></div></section>
@@ -133,9 +135,11 @@ button.ks-tip--line{border:1px solid var(--border-control);background:var(--bg-s
 class Component extends DCLogic {
   renderVals() {
     const saved = !!(this.state && this.state.saved);
+    const typ = (this.state && this.state.typ) || 'part';
     return { yes: true, no: false, noop: () => {}, saved, notSaved: !saved, save: () => this.setState({ saved: true }),
+      typ, setTyp: (v) => this.setState({ typ: v }), isAgence: typ === 'agence',
       types: [{ value: 'part', label: 'Particulier' }, { value: 'agence', label: 'Agence ou société' }],
-      villes: [{ value: 'abj', label: 'Abidjan' }, { value: 'bs', label: 'Grand-Bassam' }, { value: 'yam', label: 'Yamoussoukro' }] };
+      villes: [{ value: 'abj', label: 'Abidjan' }, { value: 'bs', label: 'Grand-Bassam' }, { value: 'yam', label: 'Yamoussoukro' }, { value: 'bke', label: 'Bouaké' }] };
   }
 }
 </script>
