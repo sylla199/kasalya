@@ -367,6 +367,12 @@
 
           var main = el.querySelector('main');
           if (main) main.style.setProperty('overflow', 'auto', 'important');
+          /* Écrans sans grille barre latérale + <main> (ex. les cartes
+             d'authentification .ks-authpage, bridées à 900px de haut et
+             overflow:hidden) : rien n'absorbe un contenu plus grand que la
+             fenêtre une fois la hauteur fixe levée ci-dessus. Faire défiler
+             la racine elle-même, dans ce seul cas. */
+          else el.style.setProperty('overflow-y', 'auto', 'important');
 
           for (var j=0;j<charts.length;j++){
             if (chartCaps[j] > 0){
