@@ -96,7 +96,7 @@ body:has(.ks-sbtoggle-in:checked) .ow-brand{justify-content:center;padding-left:
     <h1 class="heading-28" style="margin: 0">Réservation KS-2412-017</h1>
     
   </div>
-  <div style="display: flex; align-items: center; gap: 10px"><button type="button" class="ks-tip ks-tip--line" aria-label="Annuler la réservation" data-tip="Annuler la réservation" onClick="{{ askCancel }}"><x-import component-from-global-scope="KASALYA.Icon" name="cancel-circle" size="20"></x-import></button><x-import component-from-global-scope="KASALYA.Button" variant="accent" size="md" as="a" href="https://wa.me/2250700000000" icon="message-01" target="_blank">Écrire au voyageur sur WhatsApp</x-import></div>
+  <div style="display: flex; align-items: center; gap: 10px"><x-import component-from-global-scope="KASALYA.Button" variant="outline" size="md" icon="cancel-circle" on-click="{{ askCancel }}">Annuler la réservation</x-import><x-import component-from-global-scope="KASALYA.Button" variant="accent" size="md" as="a" href="https://wa.me/2250700000000" icon="message-01" target="_blank">Écrire au voyageur sur WhatsApp</x-import></div>
 </header>
 <div style="display: flex; gap: 30px; align-items: flex-start">
   <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 25px">
